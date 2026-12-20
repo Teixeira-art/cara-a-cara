@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cara a Cara — Presencial (40 Personagens)</title>
+  <title>Cara a Cara — Presencial (Temas)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -13,9 +13,7 @@
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-dark: #0284c7;
       --danger: #f43f5e;
-      --success: #22c55e;
       --warning: #f59e0b;
       --card-bg: #f1f5f9;
       --card-eliminated: #1e293b;
@@ -66,6 +64,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .brand h1 {
@@ -87,6 +86,30 @@
       align-items: center;
       gap: 5px;
       cursor: pointer;
+    }
+
+    .theme-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--surface-2);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border-color: var(--accent);
     }
 
     .actions {
@@ -125,12 +148,6 @@
       color: var(--text);
     }
 
-    .btn-danger {
-      background: rgba(244, 63, 94, 0.18);
-      color: #fda4af;
-      border: 1px solid rgba(244, 63, 94, 0.35);
-    }
-
     .btn-ghost {
       background: transparent;
       color: var(--text-muted);
@@ -159,11 +176,19 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 2px 6px 2px 2px;
+      transition: background 0.15s ease;
+    }
+
+    .secret-info:hover {
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .secret-avatar {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 10px;
       background: var(--card-bg);
       display: flex;
@@ -198,6 +223,14 @@
     .secret-name {
       font-size: 0.95rem;
       font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .secret-show {
+      font-size: 0.72rem;
+      color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -252,7 +285,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       cursor: pointer;
       user-select: none;
       position: relative;
@@ -314,7 +347,7 @@
     }
 
     .card-name {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       text-align: center;
       line-height: 1.1;
@@ -322,6 +355,17 @@
       overflow: hidden;
       text-overflow: ellipsis;
       width: 100%;
+    }
+
+    .card-sub {
+      font-size: 0.62rem;
+      color: #475569;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      font-weight: 600;
     }
 
     .card-tag {
@@ -334,13 +378,14 @@
       border-radius: 6px;
       background: rgba(15, 23, 42, 0.78);
       color: #fff;
+      z-index: 2;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.76);
-      backdrop-filter: blur(4px);
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -367,7 +412,7 @@
 
     .modal h2 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
     }
 
     .modal p {
@@ -397,6 +442,56 @@
       margin-top: 4px;
     }
 
+    /* Modal Zoom do Personagem */
+    .zoom-card {
+      width: 240px;
+      height: 240px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 4px solid var(--accent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .zoom-card svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .zoom-title {
+      text-align: center;
+    }
+
+    .zoom-title h2 {
+      font-size: 1.4rem;
+      margin: 0;
+    }
+
+    .zoom-title span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .traits-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .trait-pill {
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
     .picker-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -424,8 +519,9 @@
     }
 
     .picker-item span {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
+      text-align: center;
     }
 
     .toast {
@@ -468,12 +564,19 @@
         </div>
       </div>
 
+      <div class="theme-bar" id="themeBar">
+        <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">Tema:</span>
+        <button class="theme-btn active" data-theme="classico">👥 Clássico</button>
+        <button class="theme-btn" data-theme="series">📺 Séries</button>
+      </div>
+
       <div class="secret-bar">
-        <div class="secret-info">
+        <div class="secret-info" id="secretZoomTrigger" title="Toque para ver maior">
           <div class="secret-avatar" id="secretAvatar"></div>
           <div class="secret-text">
-            <span class="secret-label">Seu personagem secreto</span>
+            <span class="secret-label">Seu personagem (toque p/ ampliar)</span>
             <span class="secret-name" id="secretName">---</span>
+            <span class="secret-show" id="secretShow"></span>
           </div>
         </div>
         <div class="secret-actions">
@@ -497,12 +600,27 @@
     <section class="board" id="board"></section>
   </main>
 
+  <!-- Modal Zoom do Seu Personagem -->
+  <div class="modal-backdrop" id="zoomModal">
+    <div class="modal">
+      <div class="zoom-card" id="zoomAvatar"></div>
+      <div class="zoom-title">
+        <h2 id="zoomName">---</h2>
+        <span id="zoomSub"></span>
+      </div>
+      <div class="traits-list" id="zoomTraits"></div>
+      <div class="modal-actions" style="justify-content:center;">
+        <button class="btn-primary" id="closeZoomModal" style="width:100%;">Fechar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Sincronizar Código -->
   <div class="modal-backdrop" id="syncModal">
     <div class="modal">
       <h2>Sincronizar Tabuleiro</h2>
       <p>
-        Digite o código de 4 dígitos que aparece no outro celular para que ambos recebam exatamente os mesmos <strong>24 personagens</strong> sorteados do elenco de 40.
+        Digite o código de 4 dígitos do outro celular (com o <strong>mesmo tema</strong> selecionado) para que ambos recebam exatamente os mesmos <strong>24 personagens</strong> sorteados do elenco de 40.
       </p>
       <input type="text" id="syncInput" maxlength="4" inputmode="numeric" placeholder="Ex: 4821" />
       <div class="modal-actions">
@@ -527,54 +645,105 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // 40 personagens únicos: 20 homens (H) e 20 mulheres (M)
-    const ALL_CHARACTERS = [
-      // MULHERES (20)
-      { id: 1,  name: "Ana",      gender: "M", skin: "#f4c7a1", hair: "#2b1b12", hairStyle: "long",     eyes: "#4a2c18", glasses: true,  hat: false, beard: false, mustache: false, earrings: true,  bg: "#dbeafe" },
-      { id: 2,  name: "Beatriz",  gender: "M", skin: "#d99b72", hair: "#1a110d", hairStyle: "curly",    eyes: "#22150f", glasses: false, hat: false, beard: false, mustache: false, earrings: true,  bg: "#fce7f3" },
-      { id: 3,  name: "Camila",   gender: "M", skin: "#f7d5b8", hair: "#d49b35", hairStyle: "ponytail", eyes: "#2563eb", glasses: false, hat: true,  beard: false, mustache: false, earrings: false, bg: "#fef3c7" },
-      { id: 4,  name: "Daniela",  gender: "M", skin: "#8d5524", hair: "#111111", hairStyle: "afro",     eyes: "#1f120b", glasses: true,  hat: false, beard: false, mustache: false, earrings: true,  bg: "#dcfce7" },
-      { id: 5,  name: "Eduarda",  gender: "M", skin: "#f1c29b", hair: "#b45309", hairStyle: "bob",      eyes: "#15803d", glasses: false, hat: false, beard: false, mustache: false, earrings: true,  bg: "#ffedd5" },
-      { id: 6,  name: "Fernanda", gender: "M", skin: "#c68652", hair: "#3b2314", hairStyle: "long",     eyes: "#4a2c18", glasses: false, hat: true,  beard: false, mustache: false, earrings: false, bg: "#e0e7ff" },
-      { id: 7,  name: "Gabriela", gender: "M", skin: "#f5cba7", hair: "#1c1917", hairStyle: "bob",      eyes: "#2563eb", glasses: true,  hat: false, beard: false, mustache: false, earrings: false, bg: "#f3e8ff" },
-      { id: 8,  name: "Helena",   gender: "M", skin: "#f0c8a8", hair: "#9ca3af", hairStyle: "short",    eyes: "#4a2c18", glasses: true,  hat: false, beard: false, mustache: false, earrings: true,  bg: "#e2e8f0" },
-      { id: 9,  name: "Isabela",  gender: "M", skin: "#b57644", hair: "#1a110d", hairStyle: "ponytail", eyes: "#22150f", glasses: false, hat: false, beard: false, mustache: false, earrings: true,  bg: "#ccfbf1" },
-      { id: 10, name: "Julia",    gender: "M", skin: "#f8d8bf", hair: "#c2410c", hairStyle: "curly",    eyes: "#15803d", glasses: false, hat: true,  beard: false, mustache: false, earrings: false, bg: "#fee2e2" },
-      { id: 11, name: "Larissa",  gender: "M", skin: "#e0ac82", hair: "#4a2c18", hairStyle: "long",     eyes: "#2563eb", glasses: false, hat: false, beard: false, mustache: false, earrings: true,  bg: "#dbeafe" },
-      { id: 12, name: "Mariana",  gender: "M", skin: "#6f4120", hair: "#111111", hairStyle: "afro",     eyes: "#1f120b", glasses: false, hat: true,  beard: false, mustache: false, earrings: true,  bg: "#fef9c3" },
-      { id: 13, name: "Natalia",  gender: "M", skin: "#f2c6a0", hair: "#eab308", hairStyle: "bob",      eyes: "#4a2c18", glasses: true,  hat: false, beard: false, mustache: false, earrings: false, bg: "#fce7f3" },
-      { id: 14, name: "Olivia",   gender: "M", skin: "#d19263", hair: "#2b1b12", hairStyle: "short",    eyes: "#15803d", glasses: false, hat: false, beard: false, mustache: false, earrings: true,  bg: "#dcfce7" },
-      { id: 15, name: "Patricia", gender: "M", skin: "#f4c7a1", hair: "#991b1b", hairStyle: "ponytail", eyes: "#2563eb", glasses: true,  hat: false, beard: false, mustache: false, earrings: true,  bg: "#ffe4e6" },
-      { id: 16, name: "Rafaela",  gender: "M", skin: "#9f6438", hair: "#1f1510", hairStyle: "curly",    eyes: "#22150f", glasses: false, hat: false, beard: false, mustache: false, earrings: false, bg: "#e0f2fe" },
-      { id: 17, name: "Sofia",    gender: "M", skin: "#f7d5b8", hair: "#1c1917", hairStyle: "long",     eyes: "#15803d", glasses: false, hat: true,  beard: false, mustache: false, earrings: true,  bg: "#f3e8ff" },
-      { id: 18, name: "Tatiane",  gender: "M", skin: "#c98b5b", hair: "#d49b35", hairStyle: "bob",      eyes: "#4a2c18", glasses: true,  hat: false, beard: false, mustache: false, earrings: false, bg: "#ffedd5" },
-      { id: 19, name: "Valentina",gender: "M", skin: "#f1c29b", hair: "#5c3419", hairStyle: "short",    eyes: "#2563eb", glasses: false, hat: false, beard: false, mustache: false, earrings: true,  bg: "#ccfbf1" },
-      { id: 20, name: "Yasmin",   gender: "M", skin: "#7a4824", hair: "#111111", hairStyle: "long",     eyes: "#1f120b", glasses: true,  hat: true,  beard: false, mustache: false, earrings: true,  bg: "#fef3c7" },
+    // hatType: null | "hat" | "cap" | "beanie"
+    // accessory: null | "necklace" | "bow" | "tie" | "scarf"
+    const THEMES = {
+      classico: {
+        label: "Clássico",
+        characters: [
+          // MULHERES (20)
+          { id: 1,  name: "Ana",       sub: "", gender: "M", skin: "#f4c7a1", hair: "#2b1b12", hairStyle: "long",     eyes: "#4a2c18", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "necklace", bg: "#dbeafe", shirt: "#ec4899" },
+          { id: 2,  name: "Beatriz",   sub: "", gender: "M", skin: "#d99b72", hair: "#1a110d", hairStyle: "curly",    eyes: "#22150f", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "bow",      bg: "#fce7f3", shirt: "#be185d" },
+          { id: 3,  name: "Camila",    sub: "", gender: "M", skin: "#f7d5b8", hair: "#d49b35", hairStyle: "ponytail", eyes: "#2563eb", glasses: false, hatType: "cap",    hatColor: "#ef4444", beard: false, mustache: false, earrings: false, accessory: null,       bg: "#fef3c7", shirt: "#0ea5e9" },
+          { id: 4,  name: "Daniela",   sub: "", gender: "M", skin: "#8d5524", hair: "#111111", hairStyle: "afro",     eyes: "#1f120b", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "necklace", bg: "#dcfce7", shirt: "#16a34a" },
+          { id: 5,  name: "Eduarda",   sub: "", gender: "M", skin: "#f1c29b", hair: "#b45309", hairStyle: "bob",      eyes: "#15803d", glasses: false, hatType: "beanie", hatColor: "#7c3aed", beard: false, mustache: false, earrings: true,  accessory: "scarf",    bg: "#ffedd5", shirt: "#ea580c" },
+          { id: 6,  name: "Fernanda",  sub: "", gender: "M", skin: "#c68652", hair: "#3b2314", hairStyle: "long",     eyes: "#4a2c18", glasses: false, hatType: "hat",    hatColor: "#92400e", beard: false, mustache: false, earrings: false, accessory: "necklace", bg: "#e0e7ff", shirt: "#4f46e5" },
+          { id: 7,  name: "Gabriela",  sub: "", gender: "M", skin: "#f5cba7", hair: "#1c1917", hairStyle: "bob",      eyes: "#2563eb", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "bow",      bg: "#f3e8ff", shirt: "#9333ea" },
+          { id: 8,  name: "Helena",    sub: "", gender: "M", skin: "#f0c8a8", hair: "#9ca3af", hairStyle: "short",    eyes: "#4a2c18", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "scarf",    bg: "#e2e8f0", shirt: "#475569" },
+          { id: 9,  name: "Isabela",   sub: "", gender: "M", skin: "#b57644", hair: "#1a110d", hairStyle: "ponytail", eyes: "#22150f", glasses: false, hatType: "cap",    hatColor: "#16a34a", beard: false, mustache: false, earrings: true,  accessory: null,       bg: "#ccfbf1", shirt: "#0d9488" },
+          { id: 10, name: "Julia",     sub: "", gender: "M", skin: "#f8d8bf", hair: "#c2410c", hairStyle: "curly",    eyes: "#15803d", glasses: false, hatType: "hat",    hatColor: "#1e293b", beard: false, mustache: false, earrings: false, accessory: "necklace", bg: "#fee2e2", shirt: "#e11d48" },
+          { id: 11, name: "Larissa",   sub: "", gender: "M", skin: "#e0ac82", hair: "#4a2c18", hairStyle: "long",     eyes: "#2563eb", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "bow",      bg: "#dbeafe", shirt: "#2563eb" },
+          { id: 12, name: "Mariana",   sub: "", gender: "M", skin: "#6f4120", hair: "#111111", hairStyle: "afro",     eyes: "#1f120b", glasses: false, hatType: "beanie", hatColor: "#eab308", beard: false, mustache: false, earrings: true,  accessory: null,       bg: "#fef9c3", shirt: "#ca8a04" },
+          { id: 13, name: "Natalia",   sub: "", gender: "M", skin: "#f2c6a0", hair: "#eab308", hairStyle: "bob",      eyes: "#4a2c18", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "necklace", bg: "#fce7f3", shirt: "#db2777" },
+          { id: 14, name: "Olivia",    sub: "", gender: "M", skin: "#d19263", hair: "#2b1b12", hairStyle: "short",    eyes: "#15803d", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "scarf",    bg: "#dcfce7", shirt: "#15803d" },
+          { id: 15, name: "Patricia",  sub: "", gender: "M", skin: "#f4c7a1", hair: "#991b1b", hairStyle: "ponytail", eyes: "#2563eb", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "bow",      bg: "#ffe4e6", shirt: "#e11d48" },
+          { id: 16, name: "Rafaela",   sub: "", gender: "M", skin: "#9f6438", hair: "#1f1510", hairStyle: "curly",    eyes: "#22150f", glasses: false, hatType: "cap",    hatColor: "#2563eb", beard: false, mustache: false, earrings: false, accessory: null,       bg: "#e0f2fe", shirt: "#0284c7" },
+          { id: 17, name: "Sofia",     sub: "", gender: "M", skin: "#f7d5b8", hair: "#1c1917", hairStyle: "long",     eyes: "#15803d", glasses: false, hatType: "hat",    hatColor: "#be185d", beard: false, mustache: false, earrings: true,  accessory: "necklace", bg: "#f3e8ff", shirt: "#7e22ce" },
+          { id: 18, name: "Tatiane",   sub: "", gender: "M", skin: "#c98b5b", hair: "#d49b35", hairStyle: "bob",      eyes: "#4a2c18", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "scarf",    bg: "#ffedd5", shirt: "#c2410c" },
+          { id: 19, name: "Valentina", sub: "", gender: "M", skin: "#f1c29b", hair: "#5c3419", hairStyle: "short",    eyes: "#2563eb", glasses: false, hatType: "beanie", hatColor: "#ef4444", beard: false, mustache: false, earrings: true,  accessory: null,       bg: "#ccfbf1", shirt: "#0f766e" },
+          { id: 20, name: "Yasmin",    sub: "", gender: "M", skin: "#7a4824", hair: "#111111", hairStyle: "long",     eyes: "#1f120b", glasses: true,  hatType: "hat",    hatColor: "#0f766e", beard: false, mustache: false, earrings: true,  accessory: "necklace", bg: "#fef3c7", shirt: "#d97706" },
+          // HOMENS (20)
+          { id: 21, name: "Arthur",   sub: "", gender: "H", skin: "#f4c7a1", hair: "#2b1b12", hairStyle: "short", eyes: "#4a2c18", glasses: false, hatType: null,     hatColor: "",        beard: true,  mustache: false, earrings: false, accessory: "tie",   bg: "#e2e8f0", shirt: "#334155" },
+          { id: 22, name: "Bruno",    sub: "", gender: "H", skin: "#c68652", hair: "#1a110d", hairStyle: "buzz",  eyes: "#22150f", glasses: false, hatType: "cap",    hatColor: "#0f172a", beard: false, mustache: true,  earrings: false, accessory: null,    bg: "#dbeafe", shirt: "#2563eb" },
+          { id: 23, name: "Caio",     sub: "", gender: "H", skin: "#f7d5b8", hair: "#d49b35", hairStyle: "short", eyes: "#2563eb", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "tie",   bg: "#fef3c7", shirt: "#ca8a04" },
+          { id: 24, name: "Diego",    sub: "", gender: "H", skin: "#8d5524", hair: "#111111", hairStyle: "afro",  eyes: "#1f120b", glasses: false, hatType: "cap",    hatColor: "#dc2626", beard: false, mustache: true,  earrings: true,  accessory: null,    bg: "#dcfce7", shirt: "#16a34a" },
+          { id: 25, name: "Eduardo",  sub: "", gender: "H", skin: "#f1c29b", hair: "#9ca3af", hairStyle: "bald",  eyes: "#15803d", glasses: true,  hatType: null,     hatColor: "",        beard: true,  mustache: false, earrings: false, accessory: "scarf", bg: "#f1f5f9", shirt: "#475569" },
+          { id: 26, name: "Felipe",   sub: "", gender: "H", skin: "#d99b72", hair: "#3b2314", hairStyle: "curly", eyes: "#4a2c18", glasses: false, hatType: "beanie", hatColor: "#16a34a", beard: false, mustache: true,  earrings: false, accessory: null,    bg: "#ffedd5", shirt: "#ea580c" },
+          { id: 27, name: "Gabriel",  sub: "", gender: "H", skin: "#f5cba7", hair: "#b45309", hairStyle: "short", eyes: "#2563eb", glasses: false, hatType: "hat",    hatColor: "#1e293b", beard: true,  mustache: false, earrings: false, accessory: "tie",   bg: "#e0e7ff", shirt: "#4338ca" },
+          { id: 28, name: "Henrique", sub: "", gender: "H", skin: "#6f4120", hair: "#111111", hairStyle: "buzz",  eyes: "#1f120b", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "tie",   bg: "#f3e8ff", shirt: "#7e22ce" },
+          { id: 29, name: "Igor",     sub: "", gender: "H", skin: "#f2c6a0", hair: "#1c1917", hairStyle: "bald",  eyes: "#4a2c18", glasses: false, hatType: "beanie", hatColor: "#2563eb", beard: false, mustache: false, earrings: false, accessory: "scarf", bg: "#ccfbf1", shirt: "#0d9488" },
+          { id: 30, name: "Joao",     sub: "", gender: "H", skin: "#b57644", hair: "#1a110d", hairStyle: "short", eyes: "#22150f", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: true,  earrings: false, accessory: "tie",   bg: "#fee2e2", shirt: "#dc2626" },
+          { id: 31, name: "Lucas",    sub: "", gender: "H", skin: "#f8d8bf", hair: "#eab308", hairStyle: "curly", eyes: "#15803d", glasses: false, hatType: "cap",    hatColor: "#0284c7", beard: false, mustache: false, earrings: false, accessory: null,    bg: "#fef9c3", shirt: "#a16207" },
+          { id: 32, name: "Mateus",   sub: "", gender: "H", skin: "#e0ac82", hair: "#4a2c18", hairStyle: "short", eyes: "#2563eb", glasses: false, hatType: null,     hatColor: "",        beard: true,  mustache: false, earrings: true,  accessory: null,    bg: "#dbeafe", shirt: "#1d4ed8" },
+          { id: 33, name: "Neto",     sub: "", gender: "H", skin: "#9f6438", hair: "#9ca3af", hairStyle: "bald",  eyes: "#22150f", glasses: true,  hatType: "hat",    hatColor: "#78350f", beard: false, mustache: true,  earrings: false, accessory: "tie",   bg: "#e2e8f0", shirt: "#334155" },
+          { id: 34, name: "Otavio",   sub: "", gender: "H", skin: "#f4c7a1", hair: "#c2410c", hairStyle: "short", eyes: "#15803d", glasses: false, hatType: null,     hatColor: "",        beard: true,  mustache: false, earrings: false, accessory: "scarf", bg: "#ffedd5", shirt: "#c2410c" },
+          { id: 35, name: "Pedro",    sub: "", gender: "H", skin: "#c98b5b", hair: "#1c1917", hairStyle: "buzz",  eyes: "#4a2c18", glasses: false, hatType: "beanie", hatColor: "#dc2626", beard: false, mustache: true,  earrings: false, accessory: null,    bg: "#dcfce7", shirt: "#15803d" },
+          { id: 36, name: "Rafael",   sub: "", gender: "H", skin: "#7a4824", hair: "#111111", hairStyle: "afro",  eyes: "#1f120b", glasses: true,  hatType: null,     hatColor: "",        beard: true,  mustache: false, earrings: true,  accessory: null,    bg: "#e0f2fe", shirt: "#0369a1" },
+          { id: 37, name: "Samuel",   sub: "", gender: "H", skin: "#f1c29b", hair: "#2b1b12", hairStyle: "curly", eyes: "#2563eb", glasses: false, hatType: "cap",    hatColor: "#eab308", beard: false, mustache: false, earrings: false, accessory: null,    bg: "#f3e8ff", shirt: "#6d28d9" },
+          { id: 38, name: "Thiago",   sub: "", gender: "H", skin: "#d19263", hair: "#1a110d", hairStyle: "bald",  eyes: "#4a2c18", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "tie",   bg: "#ffe4e6", shirt: "#be123c" },
+          { id: 39, name: "Victor",   sub: "", gender: "H", skin: "#f7d5b8", hair: "#5c3419", hairStyle: "short", eyes: "#15803d", glasses: false, hatType: "hat",    hatColor: "#0f766e", beard: true,  mustache: false, earrings: false, accessory: null,    bg: "#ccfbf1", shirt: "#0f766e" },
+          { id: 40, name: "Wesley",   sub: "", gender: "H", skin: "#8d5524", hair: "#111111", hairStyle: "buzz",  eyes: "#1f120b", glasses: false, hatType: "cap",    hatColor: "#7c3aed", beard: false, mustache: true,  earrings: false, accessory: null,    bg: "#fef3c7", shirt: "#b45309" }
+        ]
+      },
+      series: {
+        label: "Séries",
+        characters: [
+          // MULHERES (20)
+          { id: 101, name: "Eleven",       sub: "Stranger Things",  gender: "M", skin: "#f4c7a1", hair: "#4a2c18", hairStyle: "buzz",     eyes: "#4a2c18", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: null,       bg: "#fce7f3", shirt: "#f472b6" },
+          { id: 102, name: "Wandinha",     sub: "Wandinha",         gender: "M", skin: "#f5e3d7", hair: "#111111", hairStyle: "long",     eyes: "#1e1b18", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "bow",      bg: "#e2e8f0", shirt: "#0f172a" },
+          { id: 103, name: "Rachel",       sub: "Friends",          gender: "M", skin: "#f1c29b", hair: "#c27d38", hairStyle: "bob",      eyes: "#2563eb", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "necklace", bg: "#fef3c7", shirt: "#0284c7" },
+          { id: 104, name: "Monica",       sub: "Friends",          gender: "M", skin: "#f4c7a1", hair: "#1f1510", hairStyle: "bob",      eyes: "#2563eb", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "scarf",    bg: "#f3e8ff", shirt: "#7e22ce" },
+          { id: 105, name: "Phoebe",       sub: "Friends",          gender: "M", skin: "#f7d5b8", hair: "#eab308", hairStyle: "long",     eyes: "#2563eb", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "necklace", bg: "#ffedd5", shirt: "#f97316" },
+          { id: 106, name: "Daenerys",     sub: "Game of Thrones",  gender: "M", skin: "#f7e0cf", hair: "#e5e7eb", hairStyle: "long",     eyes: "#15803d", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "necklace", bg: "#e0f2fe", shirt: "#0ea5e9" },
+          { id: 107, name: "Arya",         sub: "Game of Thrones",  gender: "M", skin: "#f1c29b", hair: "#3b2314", hairStyle: "short",    eyes: "#4a2c18", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "scarf",    bg: "#e2e8f0", shirt: "#334155" },
+          { id: 108, name: "Tóquio",       sub: "La Casa de Papel", gender: "M", skin: "#e0ac82", hair: "#1a110d", hairStyle: "bob",      eyes: "#22150f", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "necklace", bg: "#fee2e2", shirt: "#dc2626" },
+          { id: 109, name: "Pam",          sub: "The Office",       gender: "M", skin: "#f4c7a1", hair: "#9a5b2c", hairStyle: "ponytail", eyes: "#2563eb", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "necklace", bg: "#fef9c3", shirt: "#ec4899" },
+          { id: 110, name: "Penny",        sub: "Big Bang Theory",  gender: "M", skin: "#f7d5b8", hair: "#eab308", hairStyle: "long",     eyes: "#15803d", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "bow",      bg: "#fce7f3", shirt: "#db2777" },
+          { id: 111, name: "Amy",          sub: "Big Bang Theory",  gender: "M", skin: "#f2c6a0", hair: "#3b2314", hairStyle: "long",     eyes: "#4a2c18", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "scarf",    bg: "#dcfce7", shirt: "#16a34a" },
+          { id: 112, name: "Robin",        sub: "HIMYM",            gender: "M", skin: "#f1c29b", hair: "#2b1b12", hairStyle: "bob",      eyes: "#2563eb", glasses: false, hatType: "beanie", hatColor: "#1d4ed8", beard: false, mustache: false, earrings: true,  accessory: null,       bg: "#dbeafe", shirt: "#1d4ed8" },
+          { id: 113, name: "Max",          sub: "Stranger Things",  gender: "M", skin: "#f7d5b8", hair: "#c2410c", hairStyle: "long",     eyes: "#2563eb", glasses: false, hatType: "cap",    hatColor: "#0284c7", beard: false, mustache: false, earrings: false, accessory: null,       bg: "#ffedd5", shirt: "#ea580c" },
+          { id: 114, name: "Ellie",        sub: "The Last of Us",   gender: "M", skin: "#f4c7a1", hair: "#5c3419", hairStyle: "ponytail", eyes: "#15803d", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "scarf",    bg: "#dcfce7", shirt: "#15803d" },
+          { id: 115, name: "Marge",        sub: "Os Simpsons",      gender: "M", skin: "#facc15", hair: "#2563eb", hairStyle: "afro",     eyes: "#111111", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "necklace", bg: "#fef9c3", shirt: "#22c55e" },
+          { id: 116, name: "Lisa",         sub: "Os Simpsons",      gender: "M", skin: "#facc15", hair: "#facc15", hairStyle: "curly",    eyes: "#111111", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "necklace", bg: "#ffedd5", shirt: "#f97316" },
+          { id: 117, name: "Rosa",         sub: "Brooklyn 99",      gender: "M", skin: "#c68652", hair: "#1a110d", hairStyle: "curly",    eyes: "#22150f", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: null,       bg: "#e2e8f0", shirt: "#111827" },
+          { id: 118, name: "Gloria",       sub: "Modern Family",    gender: "M", skin: "#d19263", hair: "#3b2314", hairStyle: "long",     eyes: "#4a2c18", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: "necklace", bg: "#fee2e2", shirt: "#e11d48" },
+          { id: 119, name: "Maeve",        sub: "Sex Education",    gender: "M", skin: "#f4c7a1", hair: "#ec4899", hairStyle: "bob",      eyes: "#2563eb", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: true,  accessory: null,       bg: "#f3e8ff", shirt: "#0f172a" },
+          { id: 120, name: "Michonne",     sub: "The Walking Dead", gender: "M", skin: "#6f4120", hair: "#111111", hairStyle: "afro",     eyes: "#1f120b", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "scarf",    bg: "#dcfce7", shirt: "#3f6212" },
+          // HOMENS (20)
+          { id: 201, name: "Walter White", sub: "Breaking Bad",     gender: "H", skin: "#f1c29b", hair: "#3b2314", hairStyle: "bald",  eyes: "#2563eb", glasses: true,  hatType: "hat",    hatColor: "#0f172a", beard: true,  mustache: true,  earrings: false, accessory: null,    bg: "#dcfce7", shirt: "#15803d" },
+          { id: 202, name: "Jesse",        sub: "Breaking Bad",     gender: "H", skin: "#f4c7a1", hair: "#4a2c18", hairStyle: "buzz",  eyes: "#2563eb", glasses: false, hatType: "beanie", hatColor: "#dc2626", beard: false, mustache: false, earrings: false, accessory: null,    bg: "#fef9c3", shirt: "#eab308" },
+          { id: 203, name: "Saul",         sub: "Better Call Saul", gender: "H", skin: "#f2c6a0", hair: "#5c3419", hairStyle: "short", eyes: "#4a2c18", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "tie",   bg: "#ffedd5", shirt: "#dc2626" },
+          { id: 204, name: "Michael",      sub: "The Office",       gender: "H", skin: "#f1c29b", hair: "#1c1917", hairStyle: "short", eyes: "#4a2c18", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "tie",   bg: "#e2e8f0", shirt: "#1e3a8a" },
+          { id: 205, name: "Dwight",       sub: "The Office",       gender: "H", skin: "#f7d5b8", hair: "#854d0e", hairStyle: "short", eyes: "#4a2c18", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "tie",   bg: "#fef3c7", shirt: "#ca8a04" },
+          { id: 206, name: "Jim",          sub: "The Office",       gender: "H", skin: "#f4c7a1", hair: "#4a2c18", hairStyle: "short", eyes: "#2563eb", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "tie",   bg: "#dbeafe", shirt: "#3b82f6" },
+          { id: 207, name: "Professor",    sub: "La Casa de Papel", gender: "H", skin: "#f1c29b", hair: "#1f1510", hairStyle: "short", eyes: "#4a2c18", glasses: true,  hatType: null,     hatColor: "",        beard: true,  mustache: false, earrings: false, accessory: "tie",   bg: "#fee2e2", shirt: "#dc2626" },
+          { id: 208, name: "Jon Snow",     sub: "Game of Thrones",  gender: "H", skin: "#f0c8a8", hair: "#111111", hairStyle: "curly", eyes: "#22150f", glasses: false, hatType: null,     hatColor: "",        beard: true,  mustache: false, earrings: false, accessory: "scarf", bg: "#e2e8f0", shirt: "#0f172a" },
+          { id: 209, name: "Tyrion",       sub: "Game of Thrones",  gender: "H", skin: "#f4c7a1", hair: "#ca8a04", hairStyle: "short", eyes: "#15803d", glasses: false, hatType: null,     hatColor: "",        beard: true,  mustache: false, earrings: false, accessory: null,    bg: "#fef3c7", shirt: "#991b1b" },
+          { id: 210, name: "Joey",         sub: "Friends",          gender: "H", skin: "#e0ac82", hair: "#1c1917", hairStyle: "short", eyes: "#22150f", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: null,    bg: "#dbeafe", shirt: "#1d4ed8" },
+          { id: 211, name: "Chandler",     sub: "Friends",          gender: "H", skin: "#f7d5b8", hair: "#5c3419", hairStyle: "short", eyes: "#2563eb", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "tie",   bg: "#e0f2fe", shirt: "#0284c7" },
+          { id: 212, name: "Ross",         sub: "Friends",          gender: "H", skin: "#f1c29b", hair: "#1a110d", hairStyle: "short", eyes: "#4a2c18", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "tie",   bg: "#f3e8ff", shirt: "#6d28d9" },
+          { id: 213, name: "Sheldon",      sub: "Big Bang Theory",  gender: "H", skin: "#f8d8bf", hair: "#3b2314", hairStyle: "short", eyes: "#2563eb", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: null,    bg: "#fee2e2", shirt: "#ef4444" },
+          { id: 214, name: "Leonard",      sub: "Big Bang Theory",  gender: "H", skin: "#f4c7a1", hair: "#4a2c18", hairStyle: "short", eyes: "#4a2c18", glasses: true,  hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "scarf", bg: "#dcfce7", shirt: "#16a34a" },
+          { id: 215, name: "Homer",        sub: "Os Simpsons",      gender: "H", skin: "#facc15", hair: "#111111", hairStyle: "bald",  eyes: "#111111", glasses: false, hatType: null,     hatColor: "",        beard: true,  mustache: false, earrings: false, accessory: null,    bg: "#e0f2fe", shirt: "#ffffff" },
+          { id: 216, name: "Hopper",       sub: "Stranger Things",  gender: "H", skin: "#f1c29b", hair: "#5c3419", hairStyle: "short", eyes: "#2563eb", glasses: false, hatType: "hat",    hatColor: "#78350f", beard: true,  mustache: true,  earrings: false, accessory: null,    bg: "#fef3c7", shirt: "#92400e" },
+          { id: 217, name: "Dustin",       sub: "Stranger Things",  gender: "H", skin: "#f7d5b8", hair: "#4a2c18", hairStyle: "curly", eyes: "#4a2c18", glasses: false, hatType: "cap",    hatColor: "#ef4444", beard: false, mustache: false, earrings: false, accessory: null,    bg: "#dbeafe", shirt: "#2563eb" },
+          { id: 218, name: "Joel",         sub: "The Last of Us",   gender: "H", skin: "#e0ac82", hair: "#3b2314", hairStyle: "short", eyes: "#4a2c18", glasses: false, hatType: null,     hatColor: "",        beard: true,  mustache: true,  earrings: false, accessory: null,    bg: "#dcfce7", shirt: "#365314" },
+          { id: 219, name: "Jake",         sub: "Brooklyn 99",      gender: "H", skin: "#f4c7a1", hair: "#3b2314", hairStyle: "short", eyes: "#4a2c18", glasses: false, hatType: null,     hatColor: "",        beard: false, mustache: false, earrings: false, accessory: "tie",   bg: "#e0e7ff", shirt: "#1e40af" },
+          { id: 220, name: "Chaves",       sub: "Chaves",           gender: "H", skin: "#e0ac82", hair: "#2b1b12", hairStyle: "short", eyes: "#4a2c18", glasses: false, hatType: "cap",    hatColor: "#15803d", beard: false, mustache: false, earrings: false, accessory: null,    bg: "#dcfce7", shirt: "#65a30d" }
+        ]
+      }
+    };
 
-      // HOMENS (20)
-      { id: 21, name: "Arthur",   gender: "H", skin: "#f4c7a1", hair: "#2b1b12", hairStyle: "short",    eyes: "#4a2c18", glasses: false, hat: false, beard: true,  mustache: false, earrings: false, bg: "#e2e8f0" },
-      { id: 22, name: "Bruno",    gender: "H", skin: "#c68652", hair: "#1a110d", hairStyle: "buzz",     eyes: "#22150f", glasses: false, hat: false, beard: false, mustache: true,  earrings: false, bg: "#dbeafe" },
-      { id: 23, name: "Caio",     gender: "H", skin: "#f7d5b8", hair: "#d49b35", hairStyle: "short",    eyes: "#2563eb", glasses: true,  hat: false, beard: false, mustache: false, earrings: false, bg: "#fef3c7" },
-      { id: 24, name: "Diego",    gender: "H", skin: "#8d5524", hair: "#111111", hairStyle: "afro",     eyes: "#1f120b", glasses: false, hat: true,  beard: false, mustache: true,  earrings: false, bg: "#dcfce7" },
-      { id: 25, name: "Eduardo",  gender: "H", skin: "#f1c29b", hair: "#9ca3af", hairStyle: "bald",     eyes: "#15803d", glasses: true,  hat: false, beard: true,  mustache: false, earrings: false, bg: "#f1f5f9" },
-      { id: 26, name: "Felipe",   gender: "H", skin: "#d99b72", hair: "#3b2314", hairStyle: "curly",    eyes: "#4a2c18", glasses: false, hat: false, beard: false, mustache: true,  earrings: false, bg: "#ffedd5" },
-      { id: 27, name: "Gabriel",  gender: "H", skin: "#f5cba7", hair: "#b45309", hairStyle: "short",    eyes: "#2563eb", glasses: false, hat: true,  beard: true,  mustache: false, earrings: false, bg: "#e0e7ff" },
-      { id: 28, name: "Henrique", gender: "H", skin: "#6f4120", hair: "#111111", hairStyle: "buzz",     eyes: "#1f120b", glasses: true,  hat: false, beard: false, mustache: false, earrings: false, bg: "#f3e8ff" },
-      { id: 29, name: "Igor",     gender: "H", skin: "#f2c6a0", hair: "#1c1917", hairStyle: "bald",     eyes: "#4a2c18", glasses: false, hat: false, beard: false, mustache: false, earrings: false, bg: "#ccfbf1" },
-      { id: 30, name: "Joao",     gender: "H", skin: "#b57644", hair: "#1a110d", hairStyle: "short",    eyes: "#22150f", glasses: true,  hat: false, beard: false, mustache: true,  earrings: false, bg: "#fee2e2" },
-      { id: 31, name: "Lucas",    gender: "H", skin: "#f8d8bf", hair: "#eab308", hairStyle: "curly",    eyes: "#15803d", glasses: false, hat: true,  beard: false, mustache: false, earrings: false, bg: "#fef9c3" },
-      { id: 32, name: "Mateus",   gender: "H", skin: "#e0ac82", hair: "#4a2c18", hairStyle: "short",    eyes: "#2563eb", glasses: false, hat: false, beard: true,  mustache: false, earrings: false, bg: "#dbeafe" },
-      { id: 33, name: "Neto",     gender: "H", skin: "#9f6438", hair: "#9ca3af", hairStyle: "bald",     eyes: "#22150f", glasses: true,  hat: true,  beard: false, mustache: true,  earrings: false, bg: "#e2e8f0" },
-      { id: 34, name: "Otavio",   gender: "H", skin: "#f4c7a1", hair: "#c2410c", hairStyle: "short",    eyes: "#15803d", glasses: false, hat: false, beard: true,  mustache: false, earrings: false, bg: "#ffedd5" },
-      { id: 35, name: "Pedro",    gender: "H", skin: "#c98b5b", hair: "#1c1917", hairStyle: "buzz",     eyes: "#4a2c18", glasses: false, hat: false, beard: false, mustache: true,  earrings: false, bg: "#dcfce7" },
-      { id: 36, name: "Rafael",   gender: "H", skin: "#7a4824", hair: "#111111", hairStyle: "afro",     eyes: "#1f120b", glasses: true,  hat: false, beard: true,  mustache: false, earrings: false, bg: "#e0f2fe" },
-      { id: 37, name: "Samuel",   gender: "H", skin: "#f1c29b", hair: "#2b1b12", hairStyle: "curly",    eyes: "#2563eb", glasses: false, hat: true,  beard: false, mustache: false, earrings: false, bg: "#f3e8ff" },
-      { id: 38, name: "Thiago",   gender: "H", skin: "#d19263", hair: "#1a110d", hairStyle: "bald",     eyes: "#4a2c18", glasses: true,  hat: false, beard: false, mustache: false, earrings: false, bg: "#ffe4e6" },
-      { id: 39, name: "Victor",   gender: "H", skin: "#f7d5b8", hair: "#5c3419", hairStyle: "short",    eyes: "#15803d", glasses: false, hat: false, beard: true,  mustache: false, earrings: false, bg: "#ccfbf1" },
-      { id: 40, name: "Wesley",   gender: "H", skin: "#8d5524", hair: "#111111", hairStyle: "buzz",     eyes: "#1f120b", glasses: false, hat: true,  beard: false, mustache: true,  earrings: false, bg: "#fef3c7" }
-    ];
-
-    // Gerador pseudo-aleatório com semente (para o código de 4 dígitos gerar o mesmo tabuleiro nos 2 celulares)
     function mulberry32(seed) {
       let a = seed >>> 0;
       return function () {
@@ -595,12 +764,12 @@
       return copy;
     }
 
-    // Sorteia 24 personagens com proporção variada de homens e mulheres (entre 8 e 16 de cada)
-    function pickBoardByCode(codeStr) {
+    function pickBoardByCode(themeKey, codeStr) {
+      const list = THEMES[themeKey].characters;
       const seed = parseInt(codeStr, 10) || 1234;
       const rng = mulberry32(seed);
-      const women = shuffleWithRng(ALL_CHARACTERS.filter(c => c.gender === "M"), rng);
-      const men = shuffleWithRng(ALL_CHARACTERS.filter(c => c.gender === "H"), rng);
+      const women = shuffleWithRng(list.filter(c => c.gender === "M"), rng);
+      const men = shuffleWithRng(list.filter(c => c.gender === "H"), rng);
 
       const womenCount = 8 + Math.floor(rng() * 9); // 8 a 16 mulheres
       const menCount = 24 - womenCount;             // 16 a 8 homens
@@ -618,7 +787,7 @@
           return `<rect x="20" y="28" width="60" height="58" rx="22" fill="${c.hair}"/>`;
         }
         if (c.hairStyle === "afro") {
-          return `<circle cx="50" cy="42" r="32" fill="${c.hair}"/>`;
+          return `<circle cx="50" cy="40" r="32" fill="${c.hair}"/>`;
         }
         if (c.hairStyle === "curly") {
           return `
@@ -646,13 +815,55 @@
         return `<path d="M24 44 C22 18, 78 18, 76 44 C69 31, 56 30, 50 32 C44 30, 31 31, 24 44 Z" fill="${c.hair}"/>`;
       })();
 
-      const hatSVG = c.hat
-        ? `
-          <rect x="18" y="24" width="64" height="7" rx="3.5" fill="#1e293b"/>
-          <path d="M28 24 C28 10, 72 10, 72 24 Z" fill="#334155"/>
-          <rect x="28" y="20" width="44" height="4" fill="#ef4444"/>
-        `
-        : "";
+      const hatSVG = (() => {
+        if (!c.hatType) return "";
+        const col = c.hatColor || "#334155";
+        if (c.hatType === "hat") {
+          return `
+            <rect x="17" y="24" width="66" height="7" rx="3.5" fill="${col}"/>
+            <path d="M28 24 C28 10, 72 10, 72 24 Z" fill="${col}"/>
+            <rect x="28" y="20" width="44" height="4" fill="rgba(255,255,255,0.45)"/>
+          `;
+        }
+        if (c.hatType === "cap") {
+          return `
+            <path d="M24 30 C24 12, 76 12, 76 30 Z" fill="${col}"/>
+            <path d="M24 28 L86 30 C86 34, 72 35, 50 33 L24 31 Z" fill="${col}"/>
+            <circle cx="50" cy="14" r="2.2" fill="rgba(255,255,255,0.5)"/>
+          `;
+        }
+        if (c.hatType === "beanie") {
+          return `
+            <path d="M23 33 C23 10, 77 10, 77 33 Z" fill="${col}"/>
+            <rect x="22" y="26" width="56" height="9" rx="4" fill="${col}" stroke="rgba(0,0,0,0.2)" stroke-width="1"/>
+            <circle cx="50" cy="11" r="4.5" fill="${col}"/>
+          `;
+        }
+        return "";
+      })();
+
+      const accessorySVG = (() => {
+        if (c.accessory === "necklace") {
+          return `<path d="M36 77 Q50 88 64 77" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="50" cy="83" r="2.6" fill="#fef08a"/>`;
+        }
+        if (c.accessory === "tie") {
+          return `<polygon points="47,82 53,82 55,98 50,100 45,98" fill="#dc2626"/>
+                  <polygon points="46,79 54,79 52,84 48,84" fill="#b91c1c"/>`;
+        }
+        if (c.accessory === "scarf") {
+          return `<rect x="31" y="76" width="38" height="9" rx="4.5" fill="#f97316"/>
+                  <rect x="56" y="82" width="8" height="16" rx="3" fill="#ea580c"/>`;
+        }
+        if (c.accessory === "bow") {
+          return `<g transform="translate(67,27)">
+                    <polygon points="0,0 -8,-5 -8,5" fill="#ec4899"/>
+                    <polygon points="0,0 8,-5 8,5" fill="#ec4899"/>
+                    <circle cx="0" cy="0" r="2.6" fill="#be185d"/>
+                  </g>`;
+        }
+        return "";
+      })();
 
       const earringsSVG = c.earrings
         ? `
@@ -684,7 +895,7 @@
           <rect width="100" height="100" fill="${c.bg}"/>
           ${hairBack}
           <rect x="41" y="70" width="18" height="18" rx="6" fill="${c.skin}"/>
-          <path d="M20 100 C20 82, 80 82, 80 100 Z" fill="${c.gender === 'M' ? '#ec4899' : '#3b82f6'}" opacity="0.85"/>
+          <path d="M20 100 C20 82, 80 82, 80 100 Z" fill="${c.shirt || '#3b82f6'}"/>
           <circle cx="24" cy="52" r="5.5" fill="${c.skin}"/>
           <circle cx="76" cy="52" r="5.5" fill="${c.skin}"/>
           ${earringsSVG}
@@ -700,22 +911,41 @@
           ${mustacheSVG}
           <path d="M43 66 Q50 71 57 66" fill="none" stroke="${c.beard ? '#ffffff' : '#7f1d1d'}" stroke-width="2" stroke-linecap="round"/>
           ${hatSVG}
+          ${accessorySVG}
         </svg>
       `;
     }
 
-    // Estado do jogo
+    function getTraits(c) {
+      const list = [c.gender === "M" ? "Mulher" : "Homem"];
+      if (c.glasses) list.push("Óculos");
+      if (c.hatType === "hat") list.push("Chapéu");
+      if (c.hatType === "cap") list.push("Boné");
+      if (c.hatType === "beanie") list.push("Gorro");
+      if (c.beard) list.push("Barba");
+      if (c.mustache) list.push("Bigode");
+      if (c.earrings) list.push("Brinco");
+      if (c.accessory === "necklace") list.push("Colar");
+      if (c.accessory === "tie") list.push("Gravata");
+      if (c.accessory === "scarf") list.push("Cachecol");
+      if (c.accessory === "bow") list.push("Laço");
+      return list;
+    }
+
+    // Estado
+    let currentTheme = "classico";
     let roundCode = "";
     let boardCharacters = [];
     let eliminatedIds = new Set();
     let secretId = null;
     let secretHidden = false;
-    let filterMode = "all"; // 'all' | 'active'
+    let filterMode = "all";
 
     const boardEl = document.getElementById("board");
     const roundCodeDisplay = document.getElementById("roundCodeDisplay");
     const secretAvatarEl = document.getElementById("secretAvatar");
     const secretNameEl = document.getElementById("secretName");
+    const secretShowEl = document.getElementById("secretShow");
     const toggleSecretBtn = document.getElementById("toggleSecretBtn");
     const statsTextEl = document.getElementById("statsText");
     const toastEl = document.getElementById("toast");
@@ -732,16 +962,14 @@
 
     function startNewRound(customCode = null) {
       roundCode = customCode || generateCode();
-      boardCharacters = pickBoardByCode(roundCode);
+      boardCharacters = pickBoardByCode(currentTheme, roundCode);
       eliminatedIds.clear();
       secretId = boardCharacters[Math.floor(Math.random() * boardCharacters.length)].id;
       secretHidden = false;
       renderAll();
-      if (customCode) {
-        showToast(`Tabuleiro sincronizado: código ${roundCode}`);
-      } else {
-        showToast(`Nova rodada! Código: ${roundCode}`);
-      }
+      showToast(customCode
+        ? `Sincronizado (${THEMES[currentTheme].label}): ${roundCode}`
+        : `Nova rodada (${THEMES[currentTheme].label}) · ${roundCode}`);
     }
 
     function renderStats() {
@@ -759,11 +987,13 @@
         secretAvatarEl.className = "secret-avatar hidden-avatar";
         secretAvatarEl.innerHTML = "🙈";
         secretNameEl.textContent = "Oculto";
+        secretShowEl.textContent = "";
         toggleSecretBtn.textContent = "👁️ Mostrar";
       } else {
         secretAvatarEl.className = "secret-avatar";
         secretAvatarEl.innerHTML = renderAvatarSVG(char);
         secretNameEl.textContent = char.name;
+        secretShowEl.textContent = char.sub || "";
         toggleSecretBtn.textContent = "👁️ Ocultar";
       }
     }
@@ -785,6 +1015,7 @@
           ${isSecret ? '<span class="card-tag">SEU</span>' : ""}
           <div class="avatar-wrap">${renderAvatarSVG(char)}</div>
           <div class="card-name">${char.name}</div>
+          ${char.sub ? `<div class="card-sub">${char.sub}</div>` : ""}
         `;
 
         card.addEventListener("click", () => {
@@ -803,12 +1034,53 @@
 
     function renderAll() {
       roundCodeDisplay.textContent = roundCode;
+      document.querySelectorAll(".theme-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.theme === currentTheme);
+      });
       renderSecret();
       renderBoard();
       renderStats();
     }
 
-    // Eventos
+    // Zoom do personagem secreto
+    const zoomModal = document.getElementById("zoomModal");
+    document.getElementById("secretZoomTrigger").addEventListener("click", () => {
+      if (secretHidden) {
+        showToast("Toque em Mostrar para ver seu personagem.");
+        return;
+      }
+      const char = boardCharacters.find(c => c.id === secretId);
+      if (!char) return;
+      document.getElementById("zoomAvatar").innerHTML = renderAvatarSVG(char);
+      document.getElementById("zoomName").textContent = char.name;
+      document.getElementById("zoomSub").textContent = char.sub || THEMES[currentTheme].label;
+      const traitsEl = document.getElementById("zoomTraits");
+      traitsEl.innerHTML = getTraits(char).map(t => `<span class="trait-pill">${t}</span>`).join("");
+      zoomModal.classList.add("open");
+    });
+
+    document.getElementById("closeZoomModal").addEventListener("click", () => {
+      zoomModal.classList.remove("open");
+    });
+
+    zoomModal.addEventListener("click", (e) => {
+      if (e.target === zoomModal) zoomModal.classList.remove("open");
+    });
+
+    // Troca de tema
+    document.querySelectorAll(".theme-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nextTheme = btn.dataset.theme;
+        if (nextTheme === currentTheme) return;
+        if (eliminatedIds.size > 0 && !confirm(`Trocar para o tema "${THEMES[nextTheme].label}"? Isso inicia uma nova rodada.`)) {
+          return;
+        }
+        currentTheme = nextTheme;
+        startNewRound();
+      });
+    });
+
+    // Eventos gerais
     document.getElementById("newRoundBtn").addEventListener("click", () => {
       if (eliminatedIds.size > 0 && !confirm("Começar uma nova rodada com outros 24 personagens?")) {
         return;
@@ -907,7 +1179,6 @@
       pickerModal.classList.remove("open");
     });
 
-    // Iniciar primeira rodada automaticamente
     startNewRound();
   </script>
 </body>
