@@ -3,637 +3,912 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cara a Cara — Presencial</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Cara a Cara — Presencial (40 Personagens)</title>
   <style>
-    /* Tipografia e comportamento tátil */
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-    .font-display {
-      font-family: 'Fredoka', 'Inter', sans-serif;
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --border: #475569;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --danger: #f43f5e;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --card-bg: #f1f5f9;
+      --card-eliminated: #1e293b;
     }
 
-    /* Animação suave de abaixar e levantar as cartas */
-    .char-card {
-      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
-                  opacity 0.22s ease,
-                  filter 0.22s ease,
-                  border-color 0.2s ease,
-                  box-shadow 0.2s ease;
-      transform-origin: bottom center;
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
-    .char-card:active {
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--surface-2);
+      padding: 10px 12px;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .room-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 7px 10px;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--surface-2);
+    }
+
+    .btn-ghost.active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .secret-bar {
+      background: var(--surface);
+      border: 1px solid var(--surface-2);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .secret-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .secret-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--accent);
+    }
+
+    .secret-avatar.hidden-avatar {
+      background: var(--surface-2);
+      border-color: var(--border);
+      font-size: 1.3rem;
+      color: var(--text-muted);
+    }
+
+    .secret-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .secret-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .secret-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .secret-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .stats-row strong {
+      color: var(--text);
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .board {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 6px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      border: 2px solid transparent;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease, opacity 0.18s ease, filter 0.18s ease, background 0.18s ease;
+    }
+
+    .card:active {
       transform: scale(0.95);
     }
-    .char-card.eliminated {
-      filter: grayscale(100%) brightness(0.75);
-      opacity: 0.42;
-      transform: scale(0.94);
-    }
-    .char-card.eliminated .strike-overlay {
-      opacity: 1;
-      transform: scale(1);
-    }
-    .strike-overlay {
-      opacity: 0;
-      transform: scale(0.65);
-      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    .card.is-secret {
+      border-color: var(--warning);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
     }
 
-    /* Animação de entrada dos modais */
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.93) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+    .card.eliminated {
+      background: var(--card-eliminated);
+      color: #64748b;
+      opacity: 0.42;
+      filter: grayscale(1);
+      box-shadow: none;
+      border-color: var(--surface-2);
     }
-    .animate-pop {
-      animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    .card.eliminated::after {
+      content: "✕";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: rgba(244, 63, 94, 0.72);
+      pointer-events: none;
+    }
+
+    .card.hide-on-filter {
+      display: none;
+    }
+
+    .avatar-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-name {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .modal p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.2em;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .picker-item {
+      background: var(--card-bg);
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      border: 2px solid transparent;
+    }
+
+    .picker-item.selected {
+      border-color: var(--warning);
+    }
+
+    .picker-item span {
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-50 min-h-screen flex flex-col">
-
-  <!-- PAINEL FIXO NO TOPO: SEU PERSONAGEM SECRETO -->
-  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-amber-500/25 shadow-xl">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5">
-
-      <!-- Retrato + Nome do Personagem Secreto -->
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <div id="secretAvatarBox"
-             class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden border-2 border-amber-400 bg-amber-100 shadow-lg shadow-amber-500/20 shrink-0 flex items-center justify-center">
-          <!-- SVG inserido via JS -->
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="top-row">
+        <div class="brand">
+          <h1>🎭 Cara a Cara</h1>
+          <span class="room-badge" id="copyCodeBtn" title="Toque para copiar o código da rodada">
+            Código: <strong id="roundCodeDisplay">----</strong>
+          </span>
         </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-400 leading-none">
-              Seu Personagem Secreto
-            </span>
-          </div>
-          <div id="secretName" class="font-display text-lg sm:text-xl font-bold text-white leading-tight truncate mt-0.5">
-            —
-          </div>
-          <div id="secretSubtitle" class="text-[11px] text-slate-400 leading-none mt-0.5 hidden sm:block">
-            Toque no olho para esconder do outro jogador
-          </div>
+        <div class="actions">
+          <button class="btn-secondary" id="syncBtn">🔗 Sincronizar</button>
+          <button class="btn-primary" id="newRoundBtn">↻ Nova Rodada</button>
         </div>
       </div>
 
-      <!-- Botões de Ação do Segredo -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Ocultar / Mostrar -->
-        <button id="toggleSecretBtn"
-                type="button"
-                title="Ocultar ou mostrar seu personagem secreto"
-                aria-label="Ocultar ou mostrar seu personagem secreto"
-                class="h-10 px-2.5 sm:px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-          <svg id="eyeIconOpen" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          <svg id="eyeIconClosed" class="w-4 h-4 sm:w-5 sm:h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M3 3l18 18" />
-          </svg>
-          <span id="eyeLabel" class="hidden sm:inline">Ocultar</span>
-        </button>
+      <div class="secret-bar">
+        <div class="secret-info">
+          <div class="secret-avatar" id="secretAvatar"></div>
+          <div class="secret-text">
+            <span class="secret-label">Seu personagem secreto</span>
+            <span class="secret-name" id="secretName">---</span>
+          </div>
+        </div>
+        <div class="secret-actions">
+          <button class="btn-secondary" id="toggleSecretBtn">👁️ Ocultar</button>
+          <button class="btn-secondary" id="pickSecretBtn">🎯 Escolher</button>
+          <button class="btn-secondary" id="randomSecretBtn">🎲</button>
+        </div>
+      </div>
 
-        <!-- Sortear -->
-        <button id="randomSecretBtn"
-                type="button"
-                class="h-10 px-3 sm:px-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-amber-500/20 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
-          </svg>
-          <span>Sortear</span>
-        </button>
-
-        <!-- Escolher -->
-        <button id="chooseSecretBtn"
-                type="button"
-                class="h-10 px-3 sm:px-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-sky-600/20 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5" />
-          </svg>
-          <span>Escolher</span>
-        </button>
+      <div class="stats-row">
+        <div id="statsText"><strong>24 / 24</strong> ativos · 0M / 0H</div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-ghost active" id="filterAllBtn">Todos</button>
+          <button class="btn-ghost" id="filterActiveBtn">Só ativos</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-3 sm:py-4 flex flex-col gap-3 sm:gap-4">
-
-    <!-- BARRA DE CONTROLE: CONTADOR + FILTRO + NOVA RODADA -->
-    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2.5 shadow-lg">
-      <!-- Contador em tempo real -->
-      <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="activeCounter" class="font-display text-sm sm:text-base font-bold text-white">
-          24 / 24 ativos
-        </span>
-      </div>
-
-      <!-- Filtro + Nova Rodada -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <div class="inline-flex bg-slate-950 p-1 rounded-xl border border-slate-800">
-          <button id="filterAllBtn"
-                  type="button"
-                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-slate-950 shadow">
-            Todos
-          </button>
-          <button id="filterActiveBtn"
-                  type="button"
-                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
-            Só ativos
-          </button>
-        </div>
-
-        <button id="newRoundBtn"
-                type="button"
-                class="px-3 sm:px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-rose-600/20 transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          <span>Nova Rodada</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Dica rápida -->
-    <p class="text-[11px] sm:text-xs text-slate-400 text-center sm:text-left px-1">
-      Toque em um personagem para <strong class="text-slate-200">abaixar</strong> ou <strong class="text-slate-200">levantar</strong> a carta enquanto faz as perguntas em voz alta.
-    </p>
-
-    <!-- TABULEIRO COM OS 24 PERSONAGENS (4 colunas no celular, 6 no tablet/desktop) -->
-    <section id="boardGrid"
-             class="grid grid-cols-4 md:grid-cols-6 gap-2 sm:gap-3 pb-8">
-      <!-- Cards gerados via JavaScript -->
-    </section>
-
-    <!-- Mensagem quando o filtro "Só ativos" não tiver nenhum card -->
-    <div id="emptyFilterState" class="hidden py-12 text-center bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl">
-      <p class="text-slate-300 font-semibold mb-3">Você abaixou todos os 24 personagens!</p>
-      <button id="emptyResetBtn"
-              type="button"
-              class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
-        Levantar todos
-      </button>
-    </div>
+  <main>
+    <section class="board" id="board"></section>
   </main>
 
-  <!-- MODAL: ESCOLHER PERSONAGEM SECRETO MANUALMENTE -->
-  <div id="chooseModal"
-       class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-    <div class="animate-pop bg-slate-900 border border-slate-700 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-800 flex items-center justify-between">
-        <div>
-          <h2 class="font-display text-lg sm:text-xl font-bold text-amber-300">Escolha seu Personagem Secreto</h2>
-          <p class="text-xs text-slate-400">Toque em quem você quer ser nesta rodada.</p>
-        </div>
-        <button id="closeChooseModalBtn"
-                type="button"
-                aria-label="Fechar"
-                class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <div id="chooseModalGrid"
-           class="p-3 sm:p-5 overflow-y-auto grid grid-cols-4 sm:grid-cols-6 gap-2 sm:gap-3">
-        <!-- Cards para seleção inseridos via JS -->
+  <!-- Modal Sincronizar Código -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal">
+      <h2>Sincronizar Tabuleiro</h2>
+      <p>
+        Digite o código de 4 dígitos que aparece no outro celular para que ambos recebam exatamente os mesmos <strong>24 personagens</strong> sorteados do elenco de 40.
+      </p>
+      <input type="text" id="syncInput" maxlength="4" inputmode="numeric" placeholder="Ex: 4821" />
+      <div class="modal-actions">
+        <button class="btn-secondary" id="closeSyncModal">Cancelar</button>
+        <button class="btn-primary" id="confirmSyncBtn">Aplicar código</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: CONFIRMAR NOVA RODADA -->
-  <div id="newRoundModal"
-       class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="animate-pop bg-slate-900 border border-amber-500/40 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
-      <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-        </svg>
-      </div>
-      <h2 class="font-display text-xl font-bold text-white mb-1">Nova Rodada</h2>
-      <p class="text-sm text-slate-300 mb-5">
-        Todas as cartas serão levantadas novamente. O que deseja fazer com o seu personagem secreto?
-      </p>
-      <div class="flex flex-col gap-2.5">
-        <button id="roundNewSecretBtn"
-                type="button"
-                class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-lg transition active:scale-95">
-          Levantar e sortear novo secreto
-        </button>
-        <button id="roundKeepSecretBtn"
-                type="button"
-                class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition active:scale-95">
-          Levantar e manter o atual
-        </button>
-        <button id="roundCancelBtn"
-                type="button"
-                class="w-full py-2 rounded-xl text-slate-400 hover:text-white font-semibold text-xs transition">
-          Cancelar
-        </button>
+  <!-- Modal Escolher Personagem Secreto -->
+  <div class="modal-backdrop" id="pickerModal">
+    <div class="modal">
+      <h2>Escolher personagem secreto</h2>
+      <p>Toque no personagem que você quer usar nesta rodada.</p>
+      <div class="picker-grid" id="pickerGrid"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="closePickerModal">Fechar</button>
       </div>
     </div>
   </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
-    // --- 24 PERSONAGENS CLÁSSICOS ÚNICOS ---
-    const CHARACTERS = [
-      { id: 1,  name: 'Ana',    skin: '#f5d0b5', hair: '#2c1e16', hairStyle: 'long',     shirt: '#e11d48', eyes: '#2563eb', glasses: 'round',  hat: null,     beard: false, mustache: false, earrings: true,  necklace: false, smile: 'big',    freckles: false, bg: '#ffe4e6' },
-      { id: 2,  name: 'Bruno',  skin: '#d49a6a', hair: '#1a1110', hairStyle: 'short',    shirt: '#2563eb', eyes: '#1c1917', glasses: null,     hat: 'cap',    hatColor: '#1e3a8a', beard: true,  mustache: true,  earrings: false, necklace: false, smile: 'subtle', freckles: false, bg: '#dbeafe' },
-      { id: 3,  name: 'Carla',  skin: '#8d5524', hair: '#1a1110', hairStyle: 'curly',    shirt: '#f59e0b', eyes: '#78350f', glasses: null,     hat: null,     beard: false, mustache: false, earrings: true,  necklace: true,  smile: 'big',    freckles: false, bg: '#fef3c7' },
-      { id: 4,  name: 'Diego',  skin: '#f5d0b5', hair: '#c2410c', hairStyle: 'spiky',    shirt: '#16a34a', eyes: '#15803d', glasses: 'square', hat: null,     beard: false, mustache: true,  earrings: false, necklace: false, smile: 'subtle', freckles: true,  bg: '#dcfce7' },
-      { id: 5,  name: 'Elena',  skin: '#ffdbac', hair: '#eab308', hairStyle: 'ponytail', shirt: '#7c3aed', eyes: '#2563eb', glasses: null,     hat: 'beanie', hatColor: '#be185d', beard: false, mustache: false, earrings: false, necklace: false, smile: 'big',    freckles: false, bg: '#f3e8ff' },
-      { id: 6,  name: 'Felipe', skin: '#e0ac69', hair: '#2c1e16', hairStyle: 'bald',     shirt: '#0d9488', eyes: '#1c1917', glasses: 'square', hat: null,     beard: true,  mustache: true,  earrings: false, necklace: false, smile: 'subtle', freckles: false, bg: '#ccfbf1' },
-      { id: 7,  name: 'Gabi',   skin: '#f5d0b5', hair: '#b91c1c', hairStyle: 'curly',    shirt: '#ec4899', eyes: '#15803d', glasses: 'round',  hat: null,     beard: false, mustache: false, earrings: false, necklace: true,  smile: 'big',    freckles: true,  bg: '#fce7f3' },
-      { id: 8,  name: 'Hugo',   skin: '#8d5524', hair: '#9ca3af', hairStyle: 'short',    shirt: '#475569', eyes: '#1c1917', glasses: null,     hat: null,     beard: true,  mustache: false, earrings: false, necklace: false, smile: 'subtle', freckles: false, bg: '#e2e8f0' },
-      { id: 9,  name: 'Igor',   skin: '#ffdbac', hair: '#0284c7', hairStyle: 'spiky',    shirt: '#0ea5e9', eyes: '#1d4ed8', glasses: null,     hat: null,     beard: false, mustache: false, earrings: true,  necklace: false, smile: 'big',    freckles: false, bg: '#e0f2fe' },
-      { id: 10, name: 'Julia',  skin: '#d49a6a', hair: '#ec4899', hairStyle: 'bob',      shirt: '#db2777', eyes: '#78350f', glasses: 'round',  hat: null,     beard: false, mustache: false, earrings: true,  necklace: false, smile: 'big',    freckles: false, bg: '#fdf2f8' },
-      { id: 11, name: 'Kauê',   skin: '#c68642', hair: '#1a1110', hairStyle: 'short',    shirt: '#10b981', eyes: '#1c1917', glasses: null,     hat: 'cap',    hatColor: '#047857', beard: false, mustache: false, earrings: false, necklace: true,  smile: 'big',    freckles: false, bg: '#d1fae5' },
-      { id: 12, name: 'Lara',   skin: '#ffdbac', hair: '#facc15', hairStyle: 'long',     shirt: '#6366f1', eyes: '#2563eb', glasses: 'square', hat: null,     beard: false, mustache: false, earrings: true,  necklace: false, smile: 'subtle', freckles: true,  bg: '#e0e7ff' },
-      { id: 13, name: 'Marcos', skin: '#f5d0b5', hair: '#9ca3af', hairStyle: 'bald',     shirt: '#9333ea', eyes: '#15803d', glasses: 'round',  hat: 'fedora', hatColor: '#334155', beard: false, mustache: true,  earrings: false, necklace: false, smile: 'subtle', freckles: false, bg: '#ede9fe' },
-      { id: 14, name: 'Nina',   skin: '#5c3a21', hair: '#1a1110', hairStyle: 'ponytail', shirt: '#ea580c', eyes: '#1c1917', glasses: null,     hat: null,     beard: false, mustache: false, earrings: true,  necklace: true,  smile: 'big',    freckles: false, bg: '#ffedd5' },
-      { id: 15, name: 'Otávio', skin: '#e0ac69', hair: '#5c3a21', hairStyle: 'short',    shirt: '#14b8a6', eyes: '#15803d', glasses: 'square', hat: null,     beard: true,  mustache: false, earrings: false, necklace: false, smile: 'subtle', freckles: false, bg: '#ccfbf1' },
-      { id: 16, name: 'Paula',  skin: '#f5d0b5', hair: '#9ca3af', hairStyle: 'bob',      shirt: '#1d4ed8', eyes: '#2563eb', glasses: 'round',  hat: null,     beard: false, mustache: false, earrings: true,  necklace: true,  smile: 'big',    freckles: false, bg: '#dbeafe' },
-      { id: 17, name: 'Rafa',   skin: '#8d5524', hair: '#c2410c', hairStyle: 'spiky',    shirt: '#e11d48', eyes: '#451a03', glasses: null,     hat: 'beanie', hatColor: '#0f172a', beard: false, mustache: false, earrings: false, necklace: false, smile: 'big',    freckles: true,  bg: '#ffe4e6' },
-      { id: 18, name: 'Sofia',  skin: '#ffdbac', hair: '#5c3a21', hairStyle: 'long',     shirt: '#d97706', eyes: '#15803d', glasses: null,     hat: null,     beard: false, mustache: false, earrings: true,  necklace: false, smile: 'big',    freckles: false, bg: '#fef3c7' },
-      { id: 19, name: 'Tiago',  skin: '#c68642', hair: '#1a1110', hairStyle: 'curly',    shirt: '#4f46e5', eyes: '#1c1917', glasses: null,     hat: 'cap',    hatColor: '#f59e0b', beard: false, mustache: true,  earrings: false, necklace: false, smile: 'subtle', freckles: false, bg: '#e0e7ff' },
-      { id: 20, name: 'Úrsula', skin: '#d49a6a', hair: '#2563eb', hairStyle: 'long',     shirt: '#059669', eyes: '#2563eb', glasses: 'square', hat: null,     beard: false, mustache: false, earrings: true,  necklace: true,  smile: 'subtle', freckles: false, bg: '#d1fae5' },
-      { id: 21, name: 'Vitor',  skin: '#f5d0b5', hair: '#eab308', hairStyle: 'short',    shirt: '#dc2626', eyes: '#15803d', glasses: null,     hat: 'fedora', hatColor: '#7c2d12', beard: true,  mustache: true,  earrings: false, necklace: false, smile: 'big',    freckles: false, bg: '#fee2e2' },
-      { id: 22, name: 'Wanda',  skin: '#5c3a21', hair: '#9a3412', hairStyle: 'curly',    shirt: '#a855f7', eyes: '#78350f', glasses: 'round',  hat: null,     beard: false, mustache: false, earrings: true,  necklace: false, smile: 'big',    freckles: false, bg: '#f3e8ff' },
-      { id: 23, name: 'Xavier', skin: '#e0ac69', hair: '#1a1110', hairStyle: 'bald',     shirt: '#0369a1', eyes: '#1c1917', glasses: null,     hat: 'beanie', hatColor: '#b91c1c', beard: false, mustache: true,  earrings: false, necklace: true,  smile: 'subtle', freckles: false, bg: '#e0f2fe' },
-      { id: 24, name: 'Yasmin', skin: '#d49a6a', hair: '#f472b6', hairStyle: 'ponytail', shirt: '#f43f5e', eyes: '#15803d', glasses: null,     hat: null,     beard: false, mustache: false, earrings: true,  necklace: true,  smile: 'big',    freckles: true,  bg: '#fce7f3' },
+    // 40 personagens únicos: 20 homens (H) e 20 mulheres (M)
+    const ALL_CHARACTERS = [
+      // MULHERES (20)
+      { id: 1,  name: "Ana",      gender: "M", skin: "#f4c7a1", hair: "#2b1b12", hairStyle: "long",     eyes: "#4a2c18", glasses: true,  hat: false, beard: false, mustache: false, earrings: true,  bg: "#dbeafe" },
+      { id: 2,  name: "Beatriz",  gender: "M", skin: "#d99b72", hair: "#1a110d", hairStyle: "curly",    eyes: "#22150f", glasses: false, hat: false, beard: false, mustache: false, earrings: true,  bg: "#fce7f3" },
+      { id: 3,  name: "Camila",   gender: "M", skin: "#f7d5b8", hair: "#d49b35", hairStyle: "ponytail", eyes: "#2563eb", glasses: false, hat: true,  beard: false, mustache: false, earrings: false, bg: "#fef3c7" },
+      { id: 4,  name: "Daniela",  gender: "M", skin: "#8d5524", hair: "#111111", hairStyle: "afro",     eyes: "#1f120b", glasses: true,  hat: false, beard: false, mustache: false, earrings: true,  bg: "#dcfce7" },
+      { id: 5,  name: "Eduarda",  gender: "M", skin: "#f1c29b", hair: "#b45309", hairStyle: "bob",      eyes: "#15803d", glasses: false, hat: false, beard: false, mustache: false, earrings: true,  bg: "#ffedd5" },
+      { id: 6,  name: "Fernanda", gender: "M", skin: "#c68652", hair: "#3b2314", hairStyle: "long",     eyes: "#4a2c18", glasses: false, hat: true,  beard: false, mustache: false, earrings: false, bg: "#e0e7ff" },
+      { id: 7,  name: "Gabriela", gender: "M", skin: "#f5cba7", hair: "#1c1917", hairStyle: "bob",      eyes: "#2563eb", glasses: true,  hat: false, beard: false, mustache: false, earrings: false, bg: "#f3e8ff" },
+      { id: 8,  name: "Helena",   gender: "M", skin: "#f0c8a8", hair: "#9ca3af", hairStyle: "short",    eyes: "#4a2c18", glasses: true,  hat: false, beard: false, mustache: false, earrings: true,  bg: "#e2e8f0" },
+      { id: 9,  name: "Isabela",  gender: "M", skin: "#b57644", hair: "#1a110d", hairStyle: "ponytail", eyes: "#22150f", glasses: false, hat: false, beard: false, mustache: false, earrings: true,  bg: "#ccfbf1" },
+      { id: 10, name: "Julia",    gender: "M", skin: "#f8d8bf", hair: "#c2410c", hairStyle: "curly",    eyes: "#15803d", glasses: false, hat: true,  beard: false, mustache: false, earrings: false, bg: "#fee2e2" },
+      { id: 11, name: "Larissa",  gender: "M", skin: "#e0ac82", hair: "#4a2c18", hairStyle: "long",     eyes: "#2563eb", glasses: false, hat: false, beard: false, mustache: false, earrings: true,  bg: "#dbeafe" },
+      { id: 12, name: "Mariana",  gender: "M", skin: "#6f4120", hair: "#111111", hairStyle: "afro",     eyes: "#1f120b", glasses: false, hat: true,  beard: false, mustache: false, earrings: true,  bg: "#fef9c3" },
+      { id: 13, name: "Natalia",  gender: "M", skin: "#f2c6a0", hair: "#eab308", hairStyle: "bob",      eyes: "#4a2c18", glasses: true,  hat: false, beard: false, mustache: false, earrings: false, bg: "#fce7f3" },
+      { id: 14, name: "Olivia",   gender: "M", skin: "#d19263", hair: "#2b1b12", hairStyle: "short",    eyes: "#15803d", glasses: false, hat: false, beard: false, mustache: false, earrings: true,  bg: "#dcfce7" },
+      { id: 15, name: "Patricia", gender: "M", skin: "#f4c7a1", hair: "#991b1b", hairStyle: "ponytail", eyes: "#2563eb", glasses: true,  hat: false, beard: false, mustache: false, earrings: true,  bg: "#ffe4e6" },
+      { id: 16, name: "Rafaela",  gender: "M", skin: "#9f6438", hair: "#1f1510", hairStyle: "curly",    eyes: "#22150f", glasses: false, hat: false, beard: false, mustache: false, earrings: false, bg: "#e0f2fe" },
+      { id: 17, name: "Sofia",    gender: "M", skin: "#f7d5b8", hair: "#1c1917", hairStyle: "long",     eyes: "#15803d", glasses: false, hat: true,  beard: false, mustache: false, earrings: true,  bg: "#f3e8ff" },
+      { id: 18, name: "Tatiane",  gender: "M", skin: "#c98b5b", hair: "#d49b35", hairStyle: "bob",      eyes: "#4a2c18", glasses: true,  hat: false, beard: false, mustache: false, earrings: false, bg: "#ffedd5" },
+      { id: 19, name: "Valentina",gender: "M", skin: "#f1c29b", hair: "#5c3419", hairStyle: "short",    eyes: "#2563eb", glasses: false, hat: false, beard: false, mustache: false, earrings: true,  bg: "#ccfbf1" },
+      { id: 20, name: "Yasmin",   gender: "M", skin: "#7a4824", hair: "#111111", hairStyle: "long",     eyes: "#1f120b", glasses: true,  hat: true,  beard: false, mustache: false, earrings: true,  bg: "#fef3c7" },
+
+      // HOMENS (20)
+      { id: 21, name: "Arthur",   gender: "H", skin: "#f4c7a1", hair: "#2b1b12", hairStyle: "short",    eyes: "#4a2c18", glasses: false, hat: false, beard: true,  mustache: false, earrings: false, bg: "#e2e8f0" },
+      { id: 22, name: "Bruno",    gender: "H", skin: "#c68652", hair: "#1a110d", hairStyle: "buzz",     eyes: "#22150f", glasses: false, hat: false, beard: false, mustache: true,  earrings: false, bg: "#dbeafe" },
+      { id: 23, name: "Caio",     gender: "H", skin: "#f7d5b8", hair: "#d49b35", hairStyle: "short",    eyes: "#2563eb", glasses: true,  hat: false, beard: false, mustache: false, earrings: false, bg: "#fef3c7" },
+      { id: 24, name: "Diego",    gender: "H", skin: "#8d5524", hair: "#111111", hairStyle: "afro",     eyes: "#1f120b", glasses: false, hat: true,  beard: false, mustache: true,  earrings: false, bg: "#dcfce7" },
+      { id: 25, name: "Eduardo",  gender: "H", skin: "#f1c29b", hair: "#9ca3af", hairStyle: "bald",     eyes: "#15803d", glasses: true,  hat: false, beard: true,  mustache: false, earrings: false, bg: "#f1f5f9" },
+      { id: 26, name: "Felipe",   gender: "H", skin: "#d99b72", hair: "#3b2314", hairStyle: "curly",    eyes: "#4a2c18", glasses: false, hat: false, beard: false, mustache: true,  earrings: false, bg: "#ffedd5" },
+      { id: 27, name: "Gabriel",  gender: "H", skin: "#f5cba7", hair: "#b45309", hairStyle: "short",    eyes: "#2563eb", glasses: false, hat: true,  beard: true,  mustache: false, earrings: false, bg: "#e0e7ff" },
+      { id: 28, name: "Henrique", gender: "H", skin: "#6f4120", hair: "#111111", hairStyle: "buzz",     eyes: "#1f120b", glasses: true,  hat: false, beard: false, mustache: false, earrings: false, bg: "#f3e8ff" },
+      { id: 29, name: "Igor",     gender: "H", skin: "#f2c6a0", hair: "#1c1917", hairStyle: "bald",     eyes: "#4a2c18", glasses: false, hat: false, beard: false, mustache: false, earrings: false, bg: "#ccfbf1" },
+      { id: 30, name: "Joao",     gender: "H", skin: "#b57644", hair: "#1a110d", hairStyle: "short",    eyes: "#22150f", glasses: true,  hat: false, beard: false, mustache: true,  earrings: false, bg: "#fee2e2" },
+      { id: 31, name: "Lucas",    gender: "H", skin: "#f8d8bf", hair: "#eab308", hairStyle: "curly",    eyes: "#15803d", glasses: false, hat: true,  beard: false, mustache: false, earrings: false, bg: "#fef9c3" },
+      { id: 32, name: "Mateus",   gender: "H", skin: "#e0ac82", hair: "#4a2c18", hairStyle: "short",    eyes: "#2563eb", glasses: false, hat: false, beard: true,  mustache: false, earrings: false, bg: "#dbeafe" },
+      { id: 33, name: "Neto",     gender: "H", skin: "#9f6438", hair: "#9ca3af", hairStyle: "bald",     eyes: "#22150f", glasses: true,  hat: true,  beard: false, mustache: true,  earrings: false, bg: "#e2e8f0" },
+      { id: 34, name: "Otavio",   gender: "H", skin: "#f4c7a1", hair: "#c2410c", hairStyle: "short",    eyes: "#15803d", glasses: false, hat: false, beard: true,  mustache: false, earrings: false, bg: "#ffedd5" },
+      { id: 35, name: "Pedro",    gender: "H", skin: "#c98b5b", hair: "#1c1917", hairStyle: "buzz",     eyes: "#4a2c18", glasses: false, hat: false, beard: false, mustache: true,  earrings: false, bg: "#dcfce7" },
+      { id: 36, name: "Rafael",   gender: "H", skin: "#7a4824", hair: "#111111", hairStyle: "afro",     eyes: "#1f120b", glasses: true,  hat: false, beard: true,  mustache: false, earrings: false, bg: "#e0f2fe" },
+      { id: 37, name: "Samuel",   gender: "H", skin: "#f1c29b", hair: "#2b1b12", hairStyle: "curly",    eyes: "#2563eb", glasses: false, hat: true,  beard: false, mustache: false, earrings: false, bg: "#f3e8ff" },
+      { id: 38, name: "Thiago",   gender: "H", skin: "#d19263", hair: "#1a110d", hairStyle: "bald",     eyes: "#4a2c18", glasses: true,  hat: false, beard: false, mustache: false, earrings: false, bg: "#ffe4e6" },
+      { id: 39, name: "Victor",   gender: "H", skin: "#f7d5b8", hair: "#5c3419", hairStyle: "short",    eyes: "#15803d", glasses: false, hat: false, beard: true,  mustache: false, earrings: false, bg: "#ccfbf1" },
+      { id: 40, name: "Wesley",   gender: "H", skin: "#8d5524", hair: "#111111", hairStyle: "buzz",     eyes: "#1f120b", glasses: false, hat: true,  beard: false, mustache: true,  earrings: false, bg: "#fef3c7" }
     ];
 
-    // --- GERADOR DE AVATAR SVG INLINE ---
-    function getCharacterSVG(char) {
-      let backHair = '';
-      if (char.hairStyle === 'long') {
-        backHair = `<path d="M21 44 C19 18, 81 18, 79 44 L83 84 Q50 90 17 84 Z" fill="${char.hair}" />`;
-      } else if (char.hairStyle === 'bob') {
-        backHair = `<path d="M22 44 C20 19, 80 19, 78 44 L80 68 Q50 75 20 68 Z" fill="${char.hair}" />`;
-      } else if (char.hairStyle === 'ponytail') {
-        backHair = `
-          <ellipse cx="78" cy="40" rx="10" ry="18" transform="rotate(18 78 40)" fill="${char.hair}" />
-          <circle cx="71" cy="30" r="4.5" fill="#f43f5e" />
-        `;
-      } else if (char.hairStyle === 'curly') {
-        backHair = `
-          <g fill="${char.hair}">
-            <circle cx="25" cy="35" r="13" />
-            <circle cx="75" cy="35" r="13" />
-            <circle cx="22" cy="52" r="12" />
-            <circle cx="78" cy="52" r="12" />
-            <circle cx="32" cy="21" r="12" />
-            <circle cx="68" cy="21" r="12" />
-            <circle cx="50" cy="17" r="13" />
-          </g>`;
+    // Gerador pseudo-aleatório com semente (para o código de 4 dígitos gerar o mesmo tabuleiro nos 2 celulares)
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function shuffleWithRng(arr, rng) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
+      return copy;
+    }
 
-      let frontHair = '';
-      if (char.hairStyle === 'short' || char.hairStyle === 'ponytail') {
-        frontHair = `<path d="M25 41 C23 20, 77 20, 75 41 C72 29, 58 26, 50 29 C42 26, 28 29, 25 41 Z" fill="${char.hair}" />`;
-      } else if (char.hairStyle === 'long' || char.hairStyle === 'bob') {
-        frontHair = `<path d="M25 41 C25 22, 75 22, 75 41 C68 29, 54 28, 44 32 C36 35, 29 37, 25 41 Z" fill="${char.hair}" />`;
-      } else if (char.hairStyle === 'spiky') {
-        frontHair = `<path d="M25 40 L24 24 L35 28 L42 15 L50 25 L59 14 L65 27 L76 22 L75 40 C69 29, 31 29, 25 40 Z" fill="${char.hair}" />`;
-      } else if (char.hairStyle === 'curly') {
-        frontHair = `
-          <g fill="${char.hair}">
-            <circle cx="34" cy="25" r="8.5" />
-            <circle cx="48" cy="22" r="9" />
-            <circle cx="62" cy="24" r="8.5" />
-            <circle cx="70" cy="31" r="6" />
-            <circle cx="29" cy="31" r="6" />
-          </g>`;
-      } else if (char.hairStyle === 'bald') {
-        frontHair = `<path d="M36 27 Q50 22 64 27" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5" />`;
-      }
+    // Sorteia 24 personagens com proporção variada de homens e mulheres (entre 8 e 16 de cada)
+    function pickBoardByCode(codeStr) {
+      const seed = parseInt(codeStr, 10) || 1234;
+      const rng = mulberry32(seed);
+      const women = shuffleWithRng(ALL_CHARACTERS.filter(c => c.gender === "M"), rng);
+      const men = shuffleWithRng(ALL_CHARACTERS.filter(c => c.gender === "H"), rng);
 
-      const beard = char.beard
-        ? `<path d="M28 52 C28 69, 40 73, 50 73 C60 73, 72 69, 72 52 C68 58, 60 61, 50 61 C40 61, 32 58, 28 52 Z" fill="${char.hair}" opacity="0.93" />`
-        : '';
+      const womenCount = 8 + Math.floor(rng() * 9); // 8 a 16 mulheres
+      const menCount = 24 - womenCount;             // 16 a 8 homens
 
-      const mustache = char.mustache
-        ? `<path d="M38 56 Q44 51 50 56 Q56 51 62 56 Q56 59 50 57 Q44 59 38 56 Z" fill="${char.hair}" />`
-        : '';
+      const selected = [
+        ...women.slice(0, womenCount),
+        ...men.slice(0, menCount)
+      ];
+      return shuffleWithRng(selected, rng);
+    }
 
-      const earrings = char.earrings
-        ? `<g><circle cx="24" cy="54" r="3.2" fill="#facc15" stroke="#b45309" stroke-width="1" /><circle cx="76" cy="54" r="3.2" fill="#facc15" stroke="#b45309" stroke-width="1" /></g>`
-        : '';
+    function renderAvatarSVG(c) {
+      const hairBack = (() => {
+        if (c.hairStyle === "long") {
+          return `<rect x="20" y="28" width="60" height="58" rx="22" fill="${c.hair}"/>`;
+        }
+        if (c.hairStyle === "afro") {
+          return `<circle cx="50" cy="42" r="32" fill="${c.hair}"/>`;
+        }
+        if (c.hairStyle === "curly") {
+          return `
+            <circle cx="28" cy="40" r="11" fill="${c.hair}"/>
+            <circle cx="72" cy="40" r="11" fill="${c.hair}"/>
+            <circle cx="34" cy="27" r="11" fill="${c.hair}"/>
+            <circle cx="66" cy="27" r="11" fill="${c.hair}"/>
+            <circle cx="50" cy="23" r="12" fill="${c.hair}"/>
+          `;
+        }
+        if (c.hairStyle === "ponytail") {
+          return `<ellipse cx="77" cy="45" rx="10" ry="18" transform="rotate(-12 77 45)" fill="${c.hair}"/>`;
+        }
+        if (c.hairStyle === "bob") {
+          return `<rect x="22" y="28" width="56" height="40" rx="20" fill="${c.hair}"/>`;
+        }
+        return "";
+      })();
 
-      const necklace = char.necklace
-        ? `<path d="M38 74 Q50 86 62 74" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" /><circle cx="50" cy="81" r="2.8" fill="#fbbf24" stroke="#b45309" stroke-width="0.9" />`
-        : '';
+      const hairTop = (() => {
+        if (c.hairStyle === "bald") return "";
+        if (c.hairStyle === "buzz") {
+          return `<path d="M26 42 C26 20, 74 20, 74 42 C68 30, 32 30, 26 42 Z" fill="${c.hair}" opacity="0.85"/>`;
+        }
+        return `<path d="M24 44 C22 18, 78 18, 76 44 C69 31, 56 30, 50 32 C44 30, 31 31, 24 44 Z" fill="${c.hair}"/>`;
+      })();
 
-      const freckles = char.freckles
-        ? `<g fill="#92400e" opacity="0.55">
-            <circle cx="33" cy="52" r="1.2" /><circle cx="36" cy="54" r="1.1" /><circle cx="31" cy="55" r="1" />
-            <circle cx="67" cy="52" r="1.2" /><circle cx="64" cy="54" r="1.1" /><circle cx="69" cy="55" r="1" />
-           </g>`
-        : '';
+      const hatSVG = c.hat
+        ? `
+          <rect x="18" y="24" width="64" height="7" rx="3.5" fill="#1e293b"/>
+          <path d="M28 24 C28 10, 72 10, 72 24 Z" fill="#334155"/>
+          <rect x="28" y="20" width="44" height="4" fill="#ef4444"/>
+        `
+        : "";
 
-      const mouth = char.smile === 'big'
-        ? `<path d="M41 59 Q50 67 59 59 Z" fill="#ffffff" stroke="${char.beard ? '#fef3c7' : '#9f1239'}" stroke-width="1.8" stroke-linejoin="round" />`
-        : `<path d="M43 60 Q50 64 57 60" stroke="${char.beard ? '#fef3c7' : '#9f1239'}" stroke-width="2.3" fill="none" stroke-linecap="round" />`;
+      const earringsSVG = c.earrings
+        ? `
+          <circle cx="23" cy="57" r="3" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+          <circle cx="77" cy="57" r="3" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+        `
+        : "";
 
-      let glasses = '';
-      if (char.glasses === 'round') {
-        glasses = `
-          <g stroke="#1e293b" stroke-width="2.5" fill="none">
-            <circle cx="39" cy="46" r="8" fill="#e0f2fe" fill-opacity="0.28" />
-            <circle cx="61" cy="46" r="8" fill="#e0f2fe" fill-opacity="0.28" />
-            <line x1="47" y1="45" x2="53" y2="45" />
-            <line x1="27" y1="44" x2="31" y2="45" />
-            <line x1="69" y1="45" x2="73" y2="44" />
-          </g>`;
-      } else if (char.glasses === 'square') {
-        glasses = `
-          <g stroke="#0f172a" stroke-width="2.5" fill="none">
-            <rect x="30" y="39" width="17" height="12.5" rx="3.5" fill="#e0f2fe" fill-opacity="0.28" />
-            <rect x="53" y="39" width="17" height="12.5" rx="3.5" fill="#e0f2fe" fill-opacity="0.28" />
-            <line x1="47" y1="44.5" x2="53" y2="44.5" />
-            <line x1="26" y1="43" x2="30" y2="44" />
-            <line x1="70" y1="44" x2="74" y2="43" />
-          </g>`;
-      }
+      const glassesSVG = c.glasses
+        ? `
+          <g stroke="#0f172a" stroke-width="2.5" fill="rgba(255,255,255,0.2)">
+            <rect x="31" y="44" width="16" height="12" rx="3"/>
+            <rect x="53" y="44" width="16" height="12" rx="3"/>
+            <line x1="47" y1="50" x2="53" y2="50"/>
+          </g>
+        `
+        : "";
 
-      let hat = '';
-      if (char.hat === 'cap') {
-        hat = `
-          <g>
-            <path d="M23 32 C23 14, 77 14, 77 32 Z" fill="${char.hatColor}" />
-            <path d="M20 31 L82 31 C86 31, 86 36, 78 36 L22 36 Z" fill="${char.hatColor}" opacity="0.92" />
-            <circle cx="50" cy="18" r="2.5" fill="#ffffff" opacity="0.65" />
-          </g>`;
-      } else if (char.hat === 'beanie') {
-        hat = `
-          <g>
-            <path d="M23 34 C23 13, 77 13, 77 34 Z" fill="${char.hatColor}" />
-            <rect x="21" y="29" width="58" height="8" rx="4" fill="${char.hatColor}" stroke="#ffffff" stroke-width="1" stroke-opacity="0.3" />
-            <circle cx="50" cy="12" r="5" fill="${char.hatColor}" />
-          </g>`;
-      } else if (char.hat === 'fedora') {
-        hat = `
-          <g>
-            <ellipse cx="50" cy="30" rx="34" ry="6" fill="${char.hatColor}" />
-            <path d="M28 30 L33 13 C34 10, 66 10, 67 13 L72 30 Z" fill="${char.hatColor}" />
-            <rect x="30" y="24" width="40" height="4.5" fill="#f59e0b" />
-          </g>`;
-      }
+      const beardSVG = c.beard
+        ? `<path d="M27 56 C27 77, 73 77, 73 56 C67 66, 33 66, 27 56 Z" fill="${c.hair}"/>`
+        : "";
+
+      const mustacheSVG = c.mustache
+        ? `<path d="M36 63 Q43 58 50 62 Q57 58 64 63 Q57 67 50 64 Q43 67 36 63 Z" fill="${c.hair}"/>`
+        : "";
 
       return `
-        <svg viewBox="0 0 100 100" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${char.name}">
-          <rect width="100" height="100" rx="14" fill="${char.bg}" />
-          <circle cx="50" cy="46" r="38" fill="#ffffff" opacity="0.45" />
-          ${backHair}
-          <path d="M18 100 C18 78, 32 72, 50 72 C68 72, 82 78, 82 100 Z" fill="${char.shirt}" />
-          <path d="M40 72 L50 83 L60 72" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.7" />
-          ${necklace}
-          <rect x="43" y="61" width="14" height="15" rx="5" fill="${char.skin}" />
-          <circle cx="25.5" cy="48" r="5.5" fill="${char.skin}" />
-          <circle cx="74.5" cy="48" r="5.5" fill="${char.skin}" />
-          ${earrings}
-          <rect x="26.5" y="24" width="47" height="45" rx="22" fill="${char.skin}" />
-          ${frontHair}
-          ${beard}
-          <path d="M35 38.5 Q40 35.5 45 38.5" stroke="#292524" stroke-width="2.2" fill="none" stroke-linecap="round" />
-          <path d="M55 38.5 Q60 35.5 65 38.5" stroke="#292524" stroke-width="2.2" fill="none" stroke-linecap="round" />
-          <circle cx="40" cy="46" r="3.6" fill="#ffffff" />
-          <circle cx="60" cy="46" r="3.6" fill="#ffffff" />
-          <circle cx="40" cy="46" r="2.7" fill="${char.eyes}" />
-          <circle cx="60" cy="46" r="2.7" fill="${char.eyes}" />
-          <circle cx="41.1" cy="44.9" r="1" fill="#ffffff" />
-          <circle cx="61.1" cy="44.9" r="1" fill="#ffffff" />
-          <ellipse cx="34" cy="53.5" rx="3.4" ry="2" fill="#f43f5e" opacity="0.22" />
-          <ellipse cx="66" cy="53.5" rx="3.4" ry="2" fill="#f43f5e" opacity="0.22" />
-          ${freckles}
-          <path d="M49 48 L47.5 53 L52 53" stroke="#78350f" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
-          ${mustache}
-          ${mouth}
-          ${glasses}
-          ${hat}
-        </svg>`;
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" fill="${c.bg}"/>
+          ${hairBack}
+          <rect x="41" y="70" width="18" height="18" rx="6" fill="${c.skin}"/>
+          <path d="M20 100 C20 82, 80 82, 80 100 Z" fill="${c.gender === 'M' ? '#ec4899' : '#3b82f6'}" opacity="0.85"/>
+          <circle cx="24" cy="52" r="5.5" fill="${c.skin}"/>
+          <circle cx="76" cy="52" r="5.5" fill="${c.skin}"/>
+          ${earringsSVG}
+          <rect x="26" y="25" width="48" height="52" rx="23" fill="${c.skin}"/>
+          ${beardSVG}
+          ${hairTop}
+          <circle cx="40" cy="50" r="3.4" fill="${c.eyes}"/>
+          <circle cx="60" cy="50" r="3.4" fill="${c.eyes}"/>
+          <circle cx="41" cy="49" r="1" fill="#ffffff"/>
+          <circle cx="61" cy="49" r="1" fill="#ffffff"/>
+          ${glassesSVG}
+          <path d="M50 53 L48 59 L52 59" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          ${mustacheSVG}
+          <path d="M43 66 Q50 71 57 66" fill="none" stroke="${c.beard ? '#ffffff' : '#7f1d1d'}" stroke-width="2" stroke-linecap="round"/>
+          ${hatSVG}
+        </svg>
+      `;
     }
 
-    // --- ESTADO DA APLICAÇÃO ---
-    let secretCharId = CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)].id;
-    let isSecretHidden = false;
+    // Estado do jogo
+    let roundCode = "";
+    let boardCharacters = [];
     let eliminatedIds = new Set();
-    let currentFilter = 'all'; // 'all' | 'active'
+    let secretId = null;
+    let secretHidden = false;
+    let filterMode = "all"; // 'all' | 'active'
 
-    // --- REFERÊNCIAS DO DOM ---
-    const secretAvatarBox = document.getElementById('secretAvatarBox');
-    const secretNameEl = document.getElementById('secretName');
-    const toggleSecretBtn = document.getElementById('toggleSecretBtn');
-    const eyeIconOpen = document.getElementById('eyeIconOpen');
-    const eyeIconClosed = document.getElementById('eyeIconClosed');
-    const eyeLabel = document.getElementById('eyeLabel');
-    const randomSecretBtn = document.getElementById('randomSecretBtn');
-    const chooseSecretBtn = document.getElementById('chooseSecretBtn');
+    const boardEl = document.getElementById("board");
+    const roundCodeDisplay = document.getElementById("roundCodeDisplay");
+    const secretAvatarEl = document.getElementById("secretAvatar");
+    const secretNameEl = document.getElementById("secretName");
+    const toggleSecretBtn = document.getElementById("toggleSecretBtn");
+    const statsTextEl = document.getElementById("statsText");
+    const toastEl = document.getElementById("toast");
 
-    const activeCounterEl = document.getElementById('activeCounter');
-    const filterAllBtn = document.getElementById('filterAllBtn');
-    const filterActiveBtn = document.getElementById('filterActiveBtn');
-    const newRoundBtn = document.getElementById('newRoundBtn');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
 
-    const boardGrid = document.getElementById('boardGrid');
-    const emptyFilterState = document.getElementById('emptyFilterState');
-    const emptyResetBtn = document.getElementById('emptyResetBtn');
+    function generateCode() {
+      return String(1000 + Math.floor(Math.random() * 9000));
+    }
 
-    const chooseModal = document.getElementById('chooseModal');
-    const chooseModalGrid = document.getElementById('chooseModalGrid');
-    const closeChooseModalBtn = document.getElementById('closeChooseModalBtn');
-
-    const newRoundModal = document.getElementById('newRoundModal');
-    const roundNewSecretBtn = document.getElementById('roundNewSecretBtn');
-    const roundKeepSecretBtn = document.getElementById('roundKeepSecretBtn');
-    const roundCancelBtn = document.getElementById('roundCancelBtn');
-
-    // --- RENDERIZAÇÃO DO PAINEL SECRETO ---
-    function renderSecretPanel() {
-      const char = CHARACTERS.find((c) => c.id === secretCharId);
-      if (isSecretHidden) {
-        secretAvatarBox.innerHTML = `
-          <div class="w-full h-full bg-slate-800 flex items-center justify-center text-slate-400">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M3 3l18 18" />
-            </svg>
-          </div>`;
-        secretNameEl.textContent = 'Oculto';
-        secretNameEl.classList.add('text-slate-400');
-        secretNameEl.classList.remove('text-white');
-        eyeIconOpen.classList.add('hidden');
-        eyeIconClosed.classList.remove('hidden');
-        eyeLabel.textContent = 'Mostrar';
+    function startNewRound(customCode = null) {
+      roundCode = customCode || generateCode();
+      boardCharacters = pickBoardByCode(roundCode);
+      eliminatedIds.clear();
+      secretId = boardCharacters[Math.floor(Math.random() * boardCharacters.length)].id;
+      secretHidden = false;
+      renderAll();
+      if (customCode) {
+        showToast(`Tabuleiro sincronizado: código ${roundCode}`);
       } else {
-        secretAvatarBox.innerHTML = getCharacterSVG(char);
-        secretNameEl.textContent = char.name;
-        secretNameEl.classList.remove('text-slate-400');
-        secretNameEl.classList.add('text-white');
-        eyeIconOpen.classList.remove('hidden');
-        eyeIconClosed.classList.add('hidden');
-        eyeLabel.textContent = 'Ocultar';
+        showToast(`Nova rodada! Código: ${roundCode}`);
       }
     }
 
-    // --- RENDERIZAÇÃO DO TABULEIRO ---
-    function renderBoard() {
-      const activeCount = CHARACTERS.length - eliminatedIds.size;
-      activeCounterEl.textContent = `${activeCount} / ${CHARACTERS.length} ativos`;
+    function renderStats() {
+      const activeCount = boardCharacters.length - eliminatedIds.size;
+      const womenTotal = boardCharacters.filter(c => c.gender === "M").length;
+      const menTotal = boardCharacters.filter(c => c.gender === "H").length;
+      statsTextEl.innerHTML = `<strong>${activeCount} / 24</strong> ativos · ${womenTotal}M / ${menTotal}H`;
+    }
 
-      // Estilo dos botões de filtro
-      if (currentFilter === 'all') {
-        filterAllBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-slate-950 shadow';
-        filterActiveBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white';
+    function renderSecret() {
+      const char = boardCharacters.find(c => c.id === secretId);
+      if (!char) return;
+
+      if (secretHidden) {
+        secretAvatarEl.className = "secret-avatar hidden-avatar";
+        secretAvatarEl.innerHTML = "🙈";
+        secretNameEl.textContent = "Oculto";
+        toggleSecretBtn.textContent = "👁️ Mostrar";
       } else {
-        filterActiveBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-500 text-slate-950 shadow';
-        filterAllBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white';
+        secretAvatarEl.className = "secret-avatar";
+        secretAvatarEl.innerHTML = renderAvatarSVG(char);
+        secretNameEl.textContent = char.name;
+        toggleSecretBtn.textContent = "👁️ Ocultar";
       }
+    }
 
-      const visibleChars = currentFilter === 'active'
-        ? CHARACTERS.filter((c) => !eliminatedIds.has(c.id))
-        : CHARACTERS;
-
-      if (visibleChars.length === 0) {
-        boardGrid.innerHTML = '';
-        emptyFilterState.classList.remove('hidden');
-        return;
-      }
-      emptyFilterState.classList.add('hidden');
-
-      boardGrid.innerHTML = visibleChars.map((char) => {
+    function renderBoard() {
+      boardEl.innerHTML = "";
+      boardCharacters.forEach(char => {
         const isElim = eliminatedIds.has(char.id);
-        return `
-          <button type="button"
-                  data-id="${char.id}"
-                  class="char-card ${isElim ? 'eliminated border-slate-800 bg-slate-900' : 'border-slate-700/80 bg-slate-800/90 hover:border-amber-400/80 hover:-translate-y-0.5 shadow-md'} relative rounded-2xl p-1.5 sm:p-2 border-2 flex flex-col items-center focus:outline-none">
-            <div class="w-full aspect-square rounded-xl overflow-hidden relative bg-amber-50">
-              ${getCharacterSVG(char)}
-              <div class="strike-overlay absolute inset-0 bg-slate-950/60 flex items-center justify-center rounded-xl">
-                <svg class="w-10 h-10 sm:w-12 sm:h-12 text-rose-500 drop-shadow" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </div>
-            </div>
-            <span class="mt-1.5 font-display text-xs sm:text-sm font-semibold tracking-wide truncate w-full text-center ${isElim ? 'line-through text-slate-500' : 'text-amber-50'}">
-              ${char.name}
-            </span>
-          </button>`;
-      }).join('');
+        const isSecret = char.id === secretId && !secretHidden;
 
-      boardGrid.querySelectorAll('.char-card').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = Number(btn.getAttribute('data-id'));
-          if (eliminatedIds.has(id)) {
-            eliminatedIds.delete(id);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "card";
+        if (isElim) card.classList.add("eliminated");
+        if (isSecret) card.classList.add("is-secret");
+        if (filterMode === "active" && isElim) card.classList.add("hide-on-filter");
+
+        card.innerHTML = `
+          ${isSecret ? '<span class="card-tag">SEU</span>' : ""}
+          <div class="avatar-wrap">${renderAvatarSVG(char)}</div>
+          <div class="card-name">${char.name}</div>
+        `;
+
+        card.addEventListener("click", () => {
+          if (eliminatedIds.has(char.id)) {
+            eliminatedIds.delete(char.id);
           } else {
-            eliminatedIds.add(id);
+            eliminatedIds.add(char.id);
           }
           renderBoard();
+          renderStats();
         });
+
+        boardEl.appendChild(card);
       });
     }
 
-    // --- MODAL DE ESCOLHA MANUAL ---
-    function openChooseModal() {
-      chooseModalGrid.innerHTML = CHARACTERS.map((char) => {
-        const isSelected = char.id === secretCharId;
-        return `
-          <button type="button"
-                  data-pick-id="${char.id}"
-                  class="rounded-2xl p-1.5 sm:p-2 border-2 transition flex flex-col items-center active:scale-95 ${
-                    isSelected
-                      ? 'bg-amber-500/20 border-amber-400 ring-2 ring-amber-400/40'
-                      : 'bg-slate-800 border-slate-700 hover:border-sky-400'
-                  }">
-            <div class="w-full aspect-square rounded-xl overflow-hidden">
-              ${getCharacterSVG(char)}
-            </div>
-            <span class="mt-1 font-display text-xs font-semibold text-white truncate w-full text-center">
-              ${char.name}
-            </span>
-          </button>`;
-      }).join('');
+    function renderAll() {
+      roundCodeDisplay.textContent = roundCode;
+      renderSecret();
+      renderBoard();
+      renderStats();
+    }
 
-      chooseModalGrid.querySelectorAll('[data-pick-id]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          secretCharId = Number(btn.getAttribute('data-pick-id'));
-          isSecretHidden = false;
-          renderSecretPanel();
-          chooseModal.classList.add('hidden');
+    // Eventos
+    document.getElementById("newRoundBtn").addEventListener("click", () => {
+      if (eliminatedIds.size > 0 && !confirm("Começar uma nova rodada com outros 24 personagens?")) {
+        return;
+      }
+      startNewRound();
+    });
+
+    toggleSecretBtn.addEventListener("click", () => {
+      secretHidden = !secretHidden;
+      renderSecret();
+      renderBoard();
+    });
+
+    document.getElementById("randomSecretBtn").addEventListener("click", () => {
+      secretId = boardCharacters[Math.floor(Math.random() * boardCharacters.length)].id;
+      secretHidden = false;
+      renderSecret();
+      renderBoard();
+      showToast("Novo personagem secreto sorteado!");
+    });
+
+    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(roundCode);
+        showToast(`Código ${roundCode} copiado!`);
+      } catch {
+        showToast(`Código da rodada: ${roundCode}`);
+      }
+    });
+
+    document.getElementById("filterAllBtn").addEventListener("click", (e) => {
+      filterMode = "all";
+      e.currentTarget.classList.add("active");
+      document.getElementById("filterActiveBtn").classList.remove("active");
+      renderBoard();
+    });
+
+    document.getElementById("filterActiveBtn").addEventListener("click", (e) => {
+      filterMode = "active";
+      e.currentTarget.classList.add("active");
+      document.getElementById("filterAllBtn").classList.remove("active");
+      renderBoard();
+    });
+
+    // Modal Sincronizar
+    const syncModal = document.getElementById("syncModal");
+    const syncInput = document.getElementById("syncInput");
+
+    document.getElementById("syncBtn").addEventListener("click", () => {
+      syncInput.value = "";
+      syncModal.classList.add("open");
+      setTimeout(() => syncInput.focus(), 100);
+    });
+
+    document.getElementById("closeSyncModal").addEventListener("click", () => {
+      syncModal.classList.remove("open");
+    });
+
+    document.getElementById("confirmSyncBtn").addEventListener("click", () => {
+      const code = syncInput.value.replace(/\D/g, "").slice(0, 4);
+      if (code.length !== 4) {
+        showToast("Digite um código válido de 4 dígitos.");
+        return;
+      }
+      syncModal.classList.remove("open");
+      startNewRound(code);
+    });
+
+    // Modal Escolher Personagem
+    const pickerModal = document.getElementById("pickerModal");
+    const pickerGrid = document.getElementById("pickerGrid");
+
+    document.getElementById("pickSecretBtn").addEventListener("click", () => {
+      pickerGrid.innerHTML = "";
+      boardCharacters.forEach(char => {
+        const item = document.createElement("div");
+        item.className = "picker-item" + (char.id === secretId ? " selected" : "");
+        item.innerHTML = `
+          <div class="avatar-wrap">${renderAvatarSVG(char)}</div>
+          <span>${char.name}</span>
+        `;
+        item.addEventListener("click", () => {
+          secretId = char.id;
+          secretHidden = false;
+          pickerModal.classList.remove("open");
+          renderSecret();
+          renderBoard();
+          showToast(`Seu personagem: ${char.name}`);
         });
+        pickerGrid.appendChild(item);
       });
-
-      chooseModal.classList.remove('hidden');
-    }
-
-    function pickRandomSecret() {
-      const others = CHARACTERS.filter((c) => c.id !== secretCharId);
-      const next = others[Math.floor(Math.random() * others.length)];
-      secretCharId = next.id;
-      isSecretHidden = false;
-      renderSecretPanel();
-    }
-
-    // --- EVENTOS ---
-    toggleSecretBtn.addEventListener('click', () => {
-      isSecretHidden = !isSecretHidden;
-      renderSecretPanel();
+      pickerModal.classList.add("open");
     });
 
-    randomSecretBtn.addEventListener('click', pickRandomSecret);
-    chooseSecretBtn.addEventListener('click', openChooseModal);
-    closeChooseModalBtn.addEventListener('click', () => chooseModal.classList.add('hidden'));
-    chooseModal.addEventListener('click', (e) => {
-      if (e.target === chooseModal) chooseModal.classList.add('hidden');
+    document.getElementById("closePickerModal").addEventListener("click", () => {
+      pickerModal.classList.remove("open");
     });
 
-    filterAllBtn.addEventListener('click', () => {
-      currentFilter = 'all';
-      renderBoard();
-    });
-    filterActiveBtn.addEventListener('click', () => {
-      currentFilter = 'active';
-      renderBoard();
-    });
-    emptyResetBtn.addEventListener('click', () => {
-      eliminatedIds.clear();
-      currentFilter = 'all';
-      renderBoard();
-    });
-
-    newRoundBtn.addEventListener('click', () => newRoundModal.classList.remove('hidden'));
-    roundCancelBtn.addEventListener('click', () => newRoundModal.classList.add('hidden'));
-    newRoundModal.addEventListener('click', (e) => {
-      if (e.target === newRoundModal) newRoundModal.classList.add('hidden');
-    });
-
-    roundKeepSecretBtn.addEventListener('click', () => {
-      eliminatedIds.clear();
-      currentFilter = 'all';
-      newRoundModal.classList.add('hidden');
-      renderBoard();
-    });
-
-    roundNewSecretBtn.addEventListener('click', () => {
-      eliminatedIds.clear();
-      currentFilter = 'all';
-      pickRandomSecret();
-      newRoundModal.classList.add('hidden');
-      renderBoard();
-    });
-
-    // --- INICIALIZAÇÃO ---
-    renderSecretPanel();
-    renderBoard();
+    // Iniciar primeira rodada automaticamente
+    startNewRound();
   </script>
 </body>
 </html>
